@@ -6,8 +6,6 @@
   <title>WIRED CHAYA 茶屋 × 蔦屋書店｜內場新人訓練手冊</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- JSZip（用於一鍵讀取並自動配對 封存.zip 內的餐點截圖） -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -144,11 +142,6 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
           <span>官網菜單 PDF</span>
         </a>
-        <label class="px-3 py-2 rounded-xl text-xs font-medium bg-brass text-washi hover:bg-walnut transition flex items-center gap-1.5 shadow-sm cursor-pointer" title="選取 封存.zip 或多個 PNG/JPG 截圖，自動依檔名精準配對貼上">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
-          <span>匯入截圖 ZIP / 多圖</span>
-          <input id="inputZipOrImages" type="file" accept=".zip,application/zip,image/*" multiple class="hidden" />
-        </label>
         <button id="btnToggleSpace" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-washiDark hover:bg-brassLight text-walnut border border-walnut/15 transition flex items-center gap-1.5">
           <svg class="w-4 h-4 text-matcha" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
           <span>空間與冰箱</span>
@@ -168,21 +161,6 @@
 
   <!-- 主要內容區 -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-
-    <!-- 截圖一鍵自動配對提示橫幅（未匯入圖片時顯示） -->
-    <section id="zipBanner" class="bg-gradient-to-r from-brassLight via-washi to-matchaLight/60 rounded-2xl border border-brass/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-      <div class="flex items-start gap-3">
-        <span class="text-xl mt-0.5">📸</span>
-        <div class="text-xs text-walnut leading-relaxed">
-          <p class="font-bold text-sm">已建立「封存.zip + 蒸飯補圖」全 41 道檔名精準對照表</p>
-          <p class="text-walnutLight mt-0.5">點擊右側按鈕直接選取你準備好的 <code class="px-1.5 py-0.5 bg-white rounded border border-walnut/10 font-mono">封存.zip</code>（或一次全選所有 PNG/JPG 截圖），系統會自動依檔名貼到全部 41 張對應的餐點卡片上！</p>
-        </div>
-      </div>
-      <label class="px-4 py-2.5 rounded-xl bg-walnut hover:bg-walnutLight text-washi text-xs font-medium transition cursor-pointer text-center shrink-0 shadow-sm">
-        立即選取圖片 / ZIP 自動貼圖
-        <input id="inputZipBanner" type="file" accept=".zip,application/zip,image/*" multiple class="hidden" />
-      </label>
-    </section>
 
     <!-- 區塊一：廚房五大站區 & 八台冰箱配置（可折疊面板） -->
     <section id="kitchenSpacePanel" class="bg-white/85 backdrop-blur-sm rounded-2xl border border-walnut/12 shadow-sm overflow-hidden">
@@ -243,7 +221,7 @@
       <div class="flex flex-col md:flex-row gap-3">
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-walnutLight absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-          <input id="searchInput" type="text" placeholder="搜尋餐點名稱、食材（如：酪梨、明太子、鮭魚、鹽昆布）或客製規則..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-washi border border-walnut/15 text-sm text-walnut placeholder:text-walnutLight/60 focus:outline-none focus:ring-2 focus:ring-brass/50 focus:border-brass transition" />
+          <input id="searchInput" type="text" placeholder="搜尋餐點名稱、食材（如：酪梨、明太子、鮭魚、鹽昆布）、作法或客製規則..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-washi border border-walnut/15 text-sm text-walnut placeholder:text-walnutLight/60 focus:outline-none focus:ring-2 focus:ring-brass/50 focus:border-brass transition" />
         </div>
         <div class="flex items-center gap-2">
           <select id="stationSelect" class="flex-1 md:w-44 px-3.5 py-2.5 rounded-xl bg-washi border border-walnut/15 text-sm text-walnut focus:outline-none focus:ring-2 focus:ring-brass/50">
@@ -416,7 +394,7 @@
           <!-- 製作方法 SOP（可編輯補填） -->
           <div class="space-y-2 pt-2 border-t border-walnut/10">
             <div class="flex items-center justify-between">
-              <label for="modalSopInput" class="font-serif text-sm font-bold text-walnut">📝 製作方法與出餐 SOP（後續補填）</label>
+              <label for="modalSopInput" class="font-serif text-sm font-bold text-walnut">📝 製作方法與出餐 SOP</label>
               <span class="text-[11px] text-walnutLight">可記錄火候、秒數、擺盤細節</span>
             </div>
             <textarea id="modalSopInput" rows="5" placeholder="例如：&#10;1. 備料與預熱步驟...&#10;2. 烹調時間 / 溫度標準...&#10;3. 出餐擺盤與喊單提醒..." class="w-full rounded-xl bg-white border border-walnut/20 p-3 text-xs sm:text-sm text-walnut placeholder:text-walnutLight/50 focus:outline-none focus:ring-2 focus:ring-matcha/40 focus:border-matcha leading-relaxed"></textarea>
@@ -469,18 +447,18 @@
       'use strict';
 
       // ==========================================
-      // 1. 站區、分類與八台冰箱預設資料
+      // 1. 站區、分類與冰箱基礎資料
       // ==========================================
       const STATIONS = [
-        { id: '甜點區', name: '甜點區', icon: '🍵', desc: '鬆餅、蛋糕捲、布丁、蕨餅、冰淇淋', color: 'bg-matchaLight text-matcha border-matcha/30' },
-        { id: '炸檯麵區', name: '炸檯麵區', icon: '🍜', desc: '烏龍麵、炸物主食、單品炸物、兒童餐', color: 'bg-brassLight text-walnut border-brass/40' },
-        { id: '鐵板火鍋區', name: '鐵板火鍋區', icon: '🍲', desc: '蒸飯類、牛排丼、石鍋飯、紙包魚、鍋物', color: 'bg-terracottaLight text-terracotta border-terracotta/30' },
-        { id: '前台傳菜區', name: '前台傳菜區', icon: '🥗', desc: '沙拉、前菜、冷配料最後擺盤、出餐檢核', color: 'bg-celadonLight text-celadon border-celadon/30' },
-        { id: '洗碗區', name: '洗碗區', icon: '🧼', desc: '餐具分類清洗、高溫消毒、器皿歸位', color: 'bg-washiDark text-walnutLight border-walnut/20' },
+        { id: '甜點區', name: '甜點區', icon: '🍵', desc: '鬆餅、蛋糕捲、蕨餅、布丁與冰淇淋擺盤', color: 'bg-matchaLight/70 border-matcha/30 text-walnut' },
+        { id: '炸檯麵區', name: '炸檯麵區', icon: '🍤', desc: '烏龍麵、咖哩豬排、唐揚炸雞、薯條與兒童餐', color: 'bg-brassLight/80 border-brass/35 text-walnut' },
+        { id: '鐵板火鍋區', name: '鐵板火鍋區', icon: '🍲', desc: '鍋物、和風蒸飯、石鍋飯、牛排丼與紙包鮭魚', color: 'bg-terracottaLight/70 border-terracotta/30 text-walnut' },
+        { id: '前台傳菜區', name: '前台傳菜區', icon: '🥗', desc: '前菜三品、涼拌豆腐、沙拉及蒸飯最後裝飾', color: 'bg-celadonLight/80 border-celadon/30 text-walnut' },
+        { id: '洗碗區', name: '洗碗區', icon: '🧼', desc: '木蒸籠、鑄鐵鍋、和風器皿清洗與歸位動線', color: 'bg-washiDark border-walnut/20 text-walnut' },
       ];
 
       const CATEGORIES = [
-        { id: 'ALL', label: '全部餐點' },
+        { id: 'ALL', label: '全部品項' },
         { id: '甜點與鬆餅', label: '甜點與鬆餅' },
         { id: '主食、烏龍麵與蒸飯', label: '主食、烏龍麵與蒸飯' },
         { id: '單品小食與沙拉', label: '單品小食與沙拉' },
@@ -488,124 +466,139 @@
       ];
 
       let fridges = [
-        { id: 'L1', side: 'left', label: '左 1（冷藏）', note: '點擊填寫存放物料（例如：生菜、沙拉醬料）' },
-        { id: 'L2', side: 'left', label: '左 2（冷藏）', note: '點擊填寫存放物料（例如：漬物、溫泉蛋）' },
-        { id: 'L3', side: 'left', label: '左 3（冷藏）', note: '點擊填寫存放物料（例如：肉品、海鮮備料）' },
-        { id: 'L4', side: 'left', label: '左 4（冷藏）', note: '點擊填寫存放物料（例如：高湯、甜點鮮奶油）' },
-        { id: 'R1', side: 'right', label: '右 1（冷凍）', note: '點擊填寫存放物料（例如：炸物半成品、薯條）' },
-        { id: 'R2', side: 'right', label: '右 2（冷凍）', note: '點擊填寫存放物料（例如：冷凍烏龍麵、年糕）' },
-        { id: 'R3', side: 'right', label: '右 3（冷凍）', note: '點擊填寫存放物料（例如：肉片、海鮮食材）' },
-        { id: 'R4', side: 'right', label: '右 4（冷凍）', note: '點擊填寫存放物料（例如：冰淇淋、冷凍甜點）' },
+        { id: 'L1', side: 'left', label: '左 1｜冷藏', note: '（點擊填寫存放物料）' },
+        { id: 'L2', side: 'left', label: '左 2｜冷藏', note: '（點擊填寫存放物料）' },
+        { id: 'L3', side: 'left', label: '左 3｜冷藏', note: '（點擊填寫存放物料）' },
+        { id: 'L4', side: 'left', label: '左 4｜冷藏', note: '（點擊填寫存放物料）' },
+        { id: 'R1', side: 'right', label: '右 1｜冷凍', note: '（點擊填寫存放物料）' },
+        { id: 'R2', side: 'right', label: '右 2｜冷凍', note: '（點擊填寫存放物料）' },
+        { id: 'R3', side: 'right', label: '右 3｜冷凍', note: '（點擊填寫存放物料）' },
+        { id: 'R4', side: 'right', label: '右 4｜冷凍', note: '（點擊填寫存放物料）' },
       ];
 
       // ==========================================
-      // 2. 封存.zip + 蒸飯補圖 檔名精準對照表（全 41 道截圖一對一對位）
+      // 2. GitHub 儲存庫圖片直連對照表（https://github.com/darkjay14/kaohsiung-trip）
       // ==========================================
-      const ZIP_FILENAME_TO_ID = {
-        '洋芋片': 'd01',
-        '黑糖蕨餅': 'd02',
-        '紅豆葛切': 'd03',
-        '抹茶蛋糕卷': 'd04',
-        '抹茶蛋糕捲': 'd04',
-        '焙茶蛋糕卷': 'd05',
-        '焙茶蛋糕捲': 'd05',
-        '焙茶巴斯克': 'd06',
-        '黑糖抹茶布丁': 'd07',
-        '招牌鬆餅': 'd08',
-        '紅豆鬆餅': 'd09',
-        '香蕉巧克力鬆餅': 'd10',
-        '壽喜燒牛肉鍋燒面': 'm01',
-        '壽喜燒牛肉鍋燒麵': 'm01',
-        '鍋燒面': 'm02',
-        '鍋燒麵': 'm02',
-        '豆乳麵': 'm03',
-        '鮭魚蒸飯': 'm04',
-        '雞五目飯': 'm05',
-        '雞五目蒸飯': 'm05',
-        '時蔬和風蒸飯': 'm06',
-        '素蒸飯': 'm06',
-        '牛小排蒸飯': 'm07',
-        '壽喜燒牛肉蒸飯': 'm07',
-        '南蠻雞': 'm08',
-        '香草豬排': 'm09',
-        '照燒雞肉丼': 'm10',
-        '牛小排丼': 'm11',
-        '天婦羅十鍋飯': 'm12',
-        '天婦羅石鍋飯': 'm12',
-        '豬排咖哩': 'm13',
-        '紙包鮭魚': 'm14',
-        '炸雞餐': 'm15',
-        '章魚燒': 's01',
-        '單點炸雞': 's02',
-        '明太子薯條': 's03',
-        '黑芝麻豆腐': 's04',
-        '鬼頭刀': 's05',
-        '三種小菜拼盤': 's06',
-        '烤雞沙拉': 's07',
-        '溫泉蛋沙拉': 's08',
-        '胡椒雪見鍋': 'h01',
-        '海鮮雞肉鍋': 'h02',
-        '豚骨鍋': 'h03',
-        '雞肉鍋': 'h04',
-        '牛肉鍋': 'h05',
-        '天婦羅兒童餐': 'h06',
-        '可樂餅兒童餐': 'h07',
-        '漢堡排兒童餐': 'h08',
+      const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/darkjay14/kaohsiung-trip/main/';
+
+      const GITHUB_DISH_CANDIDATES = {
+        d01: ['洋芋片.png'],
+        d02: ['黑糖蕨餅.png'],
+        d03: ['紅豆葛切.png'],
+        d04: ['抹茶蛋糕卷.png'],
+        d05: ['焙茶蛋糕卷.png'],
+        d06: ['焙茶巴斯克.png'],
+        d07: ['黑糖抹茶布丁.png'],
+        d08: ['招牌鬆餅.png'],
+        d09: ['紅豆鬆餅.png'],
+        d10: ['香蕉巧克力鬆餅.png'],
+        m01: ['壽喜燒牛肉鍋燒面.png'],
+        m02: ['鍋燒面.png'],
+        m03: ['豆乳麵.png'],
+        m04: ['鮭魚蒸飯.png'],
+        m05: ['雞肉蒸飯.png', '雞肉蒸飯.jpg', '雞五目蒸飯.jpg', '雞五目蒸飯.png'],
+        m06: ['素蒸飯.png', '素蒸飯.jpg'],
+        m07: ['牛小排蒸飯.png'],
+        m08: ['南蠻雞.png'],
+        m09: ['香草豬排.png'],
+        m10: ['照燒雞肉丼.png'],
+        m11: ['牛小排丼.png'],
+        m12: ['天婦羅十鍋飯.png'],
+        m13: ['豬排咖哩.png'],
+        m14: ['紙包鮭魚.png'],
+        m15: ['炸雞餐.png'],
+        s01: ['章魚燒.png'],
+        s02: ['單點炸雞.png'],
+        s03: ['明太子薯條.png'],
+        s04: ['黑芝麻豆腐.png'],
+        s05: ['鬼頭刀.png'],
+        s06: ['三種小菜拼盤.png'],
+        s07: ['烤雞沙拉.png'],
+        s08: ['溫泉蛋沙拉.png'],
+        h01: ['胡椒雪見鍋.png'],
+        h02: ['海鮮雞肉鍋.png'],
+        h03: ['豚骨鍋.png'],
+        h04: ['雞肉鍋.png'],
+        h05: ['牛肉鍋.png'],
+        h06: ['天婦羅兒童餐.png'],
+        h07: ['可樂餅兒童餐.png'],
+        h08: ['漢堡排兒童餐.png'],
       };
 
+      function getDishCandidateUrls(dishId) {
+        if (customImages[dishId]) return [customImages[dishId]];
+        const files = GITHUB_DISH_CANDIDATES[dishId] || [];
+        return files.map((fileName) => GITHUB_RAW_BASE + encodeURIComponent(fileName));
+      }
+
+      function getDishImageUrl(dishId) {
+        const urls = getDishCandidateUrls(dishId);
+        return urls[0] || '';
+      }
+
       // ==========================================
-      // 3. 全數 41 道餐點資料庫（含三款獨立兒童套餐）
+      // 3. 全數 41 道餐點資料庫（含已補齊之甜點區 10 道作法）
       // ==========================================
       const MENU_ITEMS = [
         // --- 一、甜點與鬆餅類 (10) ---
         {
           id: 'd01', name: '鹽味焦糖洋芋片', category: '甜點與鬆餅', station: '甜點區', vessel: 'bowl', palette: ['#D9A05B', '#8C5230'],
           ingredients: ['炸洋芋片', '地瓜條', '肉桂粉', '香草冰 2 球', '焦糖醬'],
+          defaultSop: '請炸台將洋芋片及地瓜條炸熟，洋芋片 3 分鐘、地瓜條 1 分鐘，完成後撒上鹽巴交給甜點區，放上兩球香草冰淇淋，撒上肉桂粉，加上楓糖漿做裝飾。',
           alerts: [], refill: '', layers: [], tags: []
         },
         {
           id: 'd02', name: '黃豆粉黑糖水果蕨餅', category: '甜點與鬆餅', station: '甜點區', vessel: 'cloud', palette: ['#7FA8B8', '#5E402E'],
           ingredients: ['黑糖蕨餅 7 塊', '季節水果', '堅果碎', '香草冰', '黑糖糖漿'],
+          defaultSop: '放上竹葉，季節水果切制大雲盤右側，中間放置七顆蕨餅（下層五顆，上層兩顆），左側放置小雲朵裝香草冰淇淋，淋上黑糖醬，撒上榛果碎。',
           alerts: ['含堅果碎，過敏客人須特別留意。'], refill: '', layers: [], tags: []
         },
         {
           id: 'd03', name: '葛切紅豆水果', category: '甜點與鬆餅', station: '甜點區', vessel: 'parfait', palette: ['#9B5B5B', '#4A6B53'],
           ingredients: ['葛切 + 紅茶糖漿', '葡萄柚', '香蕉', '奇異果', '藍莓', '草莓', '紅豆', '鮮奶油', '香草冰淇淋 + 薄荷葉'],
+          defaultSop: '準備葛切 80 克加水微波 40 秒，冷水沖洗後開始組裝；甜點杯加入 20 克紅茶糖漿，放入葛切後上面擠入 5 克鮮奶油，放上指定水果：柳丁 2 片、香蕉 3 片、對半奇異果 3 片、藍莓 5 顆、紅豆泥 1 球、草莓半顆切片，並於中央放上香草冰淇淋。',
           alerts: [], refill: '', layers: [], tags: []
         },
         {
           id: 'd04', name: '京都抹茶蛋糕捲', category: '甜點與鬆餅', station: '甜點區', vessel: 'plate', palette: ['#4A6B53', '#8AA678'],
           ingredients: ['抹茶蛋糕捲', '紅豆泥', '抹茶粉', '抹茶冰淇淋'],
+          defaultSop: '放入抹茶蛋糕捲，盤左放上 1 球紅豆泥，盤右放抹茶冰淇淋。',
           alerts: ['冰淇淋不能換口味。'], refill: '', layers: [], tags: ['noCustom']
         },
         {
           id: 'd05', name: '焙茶蛋糕捲', category: '甜點與鬆餅', station: '甜點區', vessel: 'plate', palette: ['#8C6D4F', '#C7A987'],
           ingredients: ['焙茶蛋糕捲（上撒糖粉）', '焙茶鮮奶油', '栗子', '香草冰淇淋（上撒焙茶粉）'],
+          defaultSop: '放入焙茶蛋糕捲，盤左放上焙茶鮮奶油及栗子，撒上糖粉，盤右放香草冰淇淋撒上焙茶粉。',
           alerts: ['冰淇淋不能換口味。'], refill: '', layers: [], tags: ['noCustom']
         },
         {
           id: 'd06', name: '焙茶巴斯克', category: '甜點與鬆餅', station: '甜點區', vessel: 'plate', palette: ['#7A5A3A', '#D6B994'],
           ingredients: ['焙茶巴斯克（上撒糖粉）', '焙茶鮮奶油', '栗子', '香草冰淇淋（上撒焙茶粉）'],
+          defaultSop: '放入焙茶巴斯克，巴斯克上方放上焙茶鮮奶油及栗子，撒上糖粉，盤下方放香草冰淇淋撒上焙茶粉。',
           alerts: ['冰淇淋不能換口味。'], refill: '', layers: [], tags: ['noCustom']
         },
         {
           id: 'd07', name: '黑糖抹茶布丁', category: '甜點與鬆餅', station: '甜點區', vessel: 'cloud', palette: ['#4A6B53', '#6E94A3'],
           ingredients: ['抹茶布丁', '鮮奶油（可不要，不可另放）', '黑糖蜜（可不要，不可另放）', '薄荷葉', '草莓', '紅豆', '香蕉'],
+          defaultSop: '取大雲朵盤，盤右側放抹茶布丁，布丁上方擠上鮮奶油 5 克，並加入黑糖蜜 10 克，盤左放紅豆泥 1 球、草莓半顆切片、香蕉 3 片。',
           alerts: ['鮮奶油與黑糖蜜皆「可不要，不可另放」。'], refill: '', layers: [], tags: ['noCustom']
         },
         {
           id: 'd08', name: '招牌茶屋鬆餅', category: '甜點與鬆餅', station: '甜點區', vessel: 'waffle', palette: ['#B58E58', '#4A6B53'],
           ingredients: ['鬆餅（上面會撒糖粉）', '季節水果', '抹茶冰（可換香草冰 or 水果）', '黑糖糖漿'],
+          defaultSop: '黑盤放上竹葉，中間一球紅豆泥，右側抹茶冰淇淋，季節水果：柳丁 2 片、葡萄 1 顆、草莓半顆切片、藍莓一顆、香蕉 5 片，黑糖醬 1 盅；鬆餅烤完切成兩半，並撒上糖粉。',
           alerts: ['抹茶冰可換香草冰或水果。'], refill: '黑糖糖漿：可免費續一次，第 2 次 20 元。', layers: [], tags: ['refill']
         },
         {
           id: 'd09', name: '紅豆奶油鬆餅', category: '甜點與鬆餅', station: '甜點區', vessel: 'waffle', palette: ['#8C4A3E', '#C9A26D'],
           ingredients: ['鬆餅', '紅豆（不可客製）', '奶油塊（不可客製）', '白玉（不可客製）', '鹽之花（不可客製）', '堅果', '糖粉 + 黃豆粉', '香草冰 + 薄荷葉', '焦糖醬'],
+          defaultSop: '黑盤放上竹葉，白玉 4 顆微波 7 秒，盤左下放入腰果，盤中香草冰淇淋，盤右焦糖醬 + 鹽之花；鬆餅烤熟 1 開 4，左右兩側各放 1 顆白玉，中間放無鹽奶油，疊上兩球紅豆泥撒上少許鹽之花，組合後撒上糖粉跟黃豆粉。',
           alerts: ['紅豆、奶油塊、白玉、鹽之花區塊「不可客製」。'], refill: '焦糖醬：可續。', layers: [], tags: ['noCustom', 'refill']
         },
         {
           id: 'd10', name: '香蕉巧克力鬆餅', category: '甜點與鬆餅', station: '甜點區', vessel: 'waffle', palette: ['#5C3D2E', '#D9B44A'],
           ingredients: ['鬆餅（上面會撒糖粉）', '香蕉', '鮮奶油', '巧克力米', '巧克力醬'],
+          defaultSop: '黑盤放上竹葉，盤左下放入香蕉切片 100 克，放入巧克力醬 1 盅；鬆餅烤熟 1 開 4，撒上糖粉，香蕉上方擠入鮮奶油並放上巧克力豆。',
           alerts: [], refill: '鮮奶油：可免費續；巧克力醬：可免費續一次，第 2 次 20 元。', layers: [], tags: ['refill']
         },
 
@@ -817,6 +810,15 @@
         },
       ];
 
+      // 取得餐點有效 SOP（優先使用使用者儲存的內容，否則帶入預設 SOP）
+      function getEffectiveSop(dishId) {
+        if (Object.prototype.hasOwnProperty.call(sopNotes, dishId)) {
+          return sopNotes[dishId];
+        }
+        const item = MENU_ITEMS.find((i) => i.id === dishId);
+        return item && item.defaultSop ? item.defaultSop : '';
+      }
+
       // 記憶體狀態
       const STORAGE_KEY = 'wired_chaya_manual_v2';
       let sopNotes = {};
@@ -827,17 +829,6 @@
       let currentFilteredIds = [];
       let currentModalDishId = null;
       let currentEditingFridgeId = null;
-
-      function updateZipBannerVisibility() {
-        const banner = document.getElementById('zipBanner');
-        if (!banner) return;
-        const count = Object.keys(customImages).length;
-        if (count >= 41) {
-          banner.classList.add('hidden');
-        } else {
-          banner.classList.remove('hidden');
-        }
-      }
 
       function loadLocalState() {
         try {
@@ -855,14 +846,13 @@
       function saveLocalState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({ fridges, sopNotes, customImages }));
-          updateZipBannerVisibility();
         } catch (err) {
           showToast('本機空間接近上限，建議點擊右上角「匯出備份」保存資料');
         }
       }
 
-      // 將任意圖片轉為最佳化 JPEG，確保全部 41 張高畫質截圖都能穩定存入本機
-      function optimizeImageDataUrl(dataUrl, maxW = 440) {
+      // 將單張手動覆蓋圖片轉為最佳化 JPEG
+      function optimizeImageDataUrl(dataUrl, maxW = 480) {
         return new Promise((resolve) => {
           const img = new Image();
           img.onload = () => {
@@ -879,80 +869,25 @@
         });
       }
 
-      function matchDishIdByFilename(filename) {
-        // 取得純檔名（去除路徑與副檔名，並做 Unicode 正規化以相容 macOS NFD 中文檔名）
-        const base = filename.split('/').pop().replace(/\.[^.]+$/, '').normalize('NFC').trim();
-        if (ZIP_FILENAME_TO_ID[base]) return ZIP_FILENAME_TO_ID[base];
-        for (const [key, dishId] of Object.entries(ZIP_FILENAME_TO_ID)) {
-          if (base.includes(key)) return dishId;
+      // 圖片載入失敗時依序嘗試候選副檔名（.png / .jpg），全數失敗才切換為和風器皿插圖
+      window.handleCardImgError = function (imgEl, dishId) {
+        const urls = getDishCandidateUrls(dishId);
+        const nextIndex = (parseInt(imgEl.dataset.tryIndex || '0', 10)) + 1;
+        if (nextIndex < urls.length) {
+          imgEl.dataset.tryIndex = String(nextIndex);
+          imgEl.src = urls[nextIndex];
+          return;
         }
-        return null;
-      }
-
-      async function handleZipOrImageFiles(fileList) {
-        if (!fileList || fileList.length === 0) return;
-        let matchedCount = 0;
-
-        showToast('正在解析檔案並自動配對餐點圖片...');
-
-        for (const file of Array.from(fileList)) {
-          const lower = file.name.toLowerCase();
-          if (lower.endsWith('.zip') || file.type === 'application/zip' || file.type === 'application/x-zip-compressed') {
-            if (typeof JSZip === 'undefined') {
-              showToast('ZIP 解析元件載入中，請稍候 2 秒再試一次');
-              return;
-            }
-            try {
-              const zip = await JSZip.loadAsync(file);
-              const entries = Object.values(zip.files);
-              for (const entry of entries) {
-                if (entry.dir) continue;
-                // 略過 macOS 隱藏系統檔 (__MACOSX 或 ._ 開頭)
-                if (entry.name.includes('__MACOSX') || entry.name.split('/').pop().startsWith('._')) continue;
-                if (!/\.(png|jpe?g|webp)$/i.test(entry.name)) continue;
-
-                const dishId = matchDishIdByFilename(entry.name);
-                if (!dishId) continue;
-                const base64 = await entry.async('base64');
-                const ext = entry.name.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
-                const optimized = await optimizeImageDataUrl(`data:${ext};base64,${base64}`, 440);
-                if (optimized) {
-                  customImages[dishId] = optimized;
-                  matchedCount++;
-                }
-              }
-            } catch (err) {
-              showToast('讀取 ZIP 檔時發生錯誤，請確認檔案是否完整');
-            }
-          } else if (file.type.startsWith('image/') || /\.(png|jpe?g|webp)$/i.test(lower)) {
-            if (file.name.startsWith('._')) continue;
-            const dishId = matchDishIdByFilename(file.name);
-            if (!dishId) continue;
-            const rawUrl = await new Promise((res) => {
-              const reader = new FileReader();
-              reader.onload = (e) => res(e.target.result);
-              reader.readAsDataURL(file);
-            });
-            const optimized = await optimizeImageDataUrl(rawUrl, 440);
-            if (optimized) {
-              customImages[dishId] = optimized;
-              matchedCount++;
-            }
-          }
-        }
-
-        if (matchedCount > 0) {
-          saveLocalState();
-          renderMenuGrid();
-          if (currentModalDishId) openDishModal(currentModalDishId);
-          showToast(`成功自動配對並貼上 ${matchedCount} 張餐點實拍圖！（目前共 ${Object.keys(customImages).length} / 41 張）`);
-        } else {
-          showToast('未偵測到對應餐點名稱的圖片，請確認檔名是否為餐點名稱');
-        }
-      }
+        const item = MENU_ITEMS.find((i) => i.id === dishId);
+        if (!item || !imgEl.parentElement) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'w-full h-full';
+        wrapper.innerHTML = generateDishArtSVG(item);
+        imgEl.replaceWith(wrapper);
+      };
 
       // ==========================================
-      // 4. 和風器皿幾何 SVG 視覺生成器（預設佔位插圖）
+      // 4. 和風器皿幾何 SVG 視覺生成器（備用佔位插圖）
       // ==========================================
       function generateDishArtSVG(item) {
         const [c1, c2] = item.palette || ['#4A6B53', '#B58E58'];
@@ -1167,7 +1102,7 @@
               ...item.ingredients,
               ...item.alerts,
               item.refill,
-              sopNotes[item.id] || '',
+              getEffectiveSop(item.id),
             ].join(' ').toLowerCase();
             if (!haystack.includes(keyword)) return false;
           }
@@ -1187,8 +1122,9 @@
         emptyState.classList.add('hidden');
 
         grid.innerHTML = filtered.map((item) => {
-          const hasPhoto = Boolean(customImages[item.id]);
-          const hasSop = Boolean(sopNotes[item.id] && sopNotes[item.id].trim());
+          const imgUrl = getDishImageUrl(item.id);
+          const effectiveSop = getEffectiveSop(item.id);
+          const hasSop = Boolean(effectiveSop && effectiveSop.trim());
           const hasAlert = item.alerts.length > 0;
           const previewIngredients = item.ingredients.slice(0, 4).join('、') + (item.ingredients.length > 4 ? '…' : '');
 
@@ -1197,8 +1133,8 @@
               <!-- 視覺封面 -->
               <div class="relative aspect-[16/10] w-full bg-washiDark overflow-hidden">
                 ${
-                  hasPhoto
-                    ? `<img src="${customImages[item.id]}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover" />`
+                  imgUrl
+                    ? `<img src="${imgUrl}" data-try-index="0" alt="${escapeHtml(item.name)}" loading="lazy" onerror="window.handleCardImgError(this, '${item.id}')" class="w-full h-full object-cover" />`
                     : generateDishArtSVG(item)
                 }
                 <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-walnut/80 text-washi backdrop-blur-sm">
@@ -1248,11 +1184,28 @@
         const imgEl = document.getElementById('modalCustomImg');
         const artEl = document.getElementById('modalArtContainer');
         const removeBtn = document.getElementById('btnRemovePhoto');
-        if (customImages[dishId]) {
-          imgEl.src = customImages[dishId];
+        const candidateUrls = getDishCandidateUrls(dishId);
+
+        if (candidateUrls.length > 0) {
+          let tryIdx = 0;
+          imgEl.onerror = () => {
+            tryIdx += 1;
+            if (tryIdx < candidateUrls.length) {
+              imgEl.src = candidateUrls[tryIdx];
+            } else {
+              imgEl.classList.add('hidden');
+              artEl.innerHTML = generateDishArtSVG(item);
+              artEl.classList.remove('hidden');
+            }
+          };
+          imgEl.src = candidateUrls[0];
           imgEl.classList.remove('hidden');
           artEl.classList.add('hidden');
-          removeBtn.classList.remove('hidden');
+          if (customImages[dishId]) {
+            removeBtn.classList.remove('hidden');
+          } else {
+            removeBtn.classList.add('hidden');
+          }
         } else {
           imgEl.src = '';
           imgEl.classList.add('hidden');
@@ -1300,7 +1253,7 @@
         `).join('');
 
         // SOP 筆記
-        document.getElementById('modalSopInput').value = sopNotes[dishId] || '';
+        document.getElementById('modalSopInput').value = getEffectiveSop(dishId);
 
         const modal = document.getElementById('dishModal');
         modal.classList.remove('hidden');
@@ -1377,11 +1330,16 @@
 
       function exportBackupJson() {
         try {
+          const mergedSop = {};
+          MENU_ITEMS.forEach((item) => {
+            const val = getEffectiveSop(item.id);
+            if (val) mergedSop[item.id] = val;
+          });
           const payload = {
-            version: '2.0',
+            version: '2.1',
             exportedAt: new Date().toISOString(),
             fridges,
-            sopNotes,
+            sopNotes: mergedSop,
             customImages,
           };
           const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1404,21 +1362,10 @@
       // ==========================================
       document.addEventListener('DOMContentLoaded', () => {
         loadLocalState();
-        updateZipBannerVisibility();
         renderStations();
         renderFridges();
         renderCategoryTabs();
         renderMenuGrid();
-
-        // 匯入 封存.zip 或多張截圖自動對位
-        document.getElementById('inputZipOrImages').addEventListener('change', (e) => {
-          handleZipOrImageFiles(e.target.files);
-          e.target.value = '';
-        });
-        document.getElementById('inputZipBanner').addEventListener('change', (e) => {
-          handleZipOrImageFiles(e.target.files);
-          e.target.value = '';
-        });
 
         // 空間與冰箱面板收合切換
         const spacePanel = document.getElementById('kitchenSpacePanel');
@@ -1495,14 +1442,14 @@
           e.target.value = '';
         });
 
-        // 恢復插圖
+        // 恢復為 GitHub 原圖 / 預設插圖
         document.getElementById('btnRemovePhoto').addEventListener('click', () => {
           if (!currentModalDishId) return;
           delete customImages[currentModalDishId];
           saveLocalState();
           openDishModal(currentModalDishId);
           renderMenuGrid();
-          showToast('已恢復為預設和風插圖');
+          showToast('已恢復為 GitHub 菜單原圖');
         });
 
         // 冰箱彈窗事件
