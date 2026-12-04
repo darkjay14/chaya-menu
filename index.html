@@ -107,6 +107,8 @@
         <span>5 大站區</span>
         <span>•</span>
         <span>8 台冰箱配置</span>
+        <span>•</span>
+        <span>員工福利指南</span>
       </div>
     </div>
   </div>
@@ -145,6 +147,10 @@
         <button id="btnToggleSpace" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-washiDark hover:bg-brassLight text-walnut border border-walnut/15 transition flex items-center gap-1.5">
           <svg class="w-4 h-4 text-matcha" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
           <span>空間與冰箱</span>
+        </button>
+        <button id="btnToggleBenefits" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-brassLight hover:bg-brass hover:text-washi text-walnut border border-brass/35 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-brass" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+          <span>員工福利</span>
         </button>
         <button id="btnExportJson" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-brassLight text-walnut border border-walnut/15 transition flex items-center gap-1.5" title="匯出 SOP 筆記、冰箱配置與圖片備份">
           <svg class="w-4 h-4 text-brass" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
@@ -210,6 +216,90 @@
               </div>
               <div id="fridgeRightGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊：員工福利專區（可折疊面板） -->
+    <section id="employeeBenefitsPanel" class="bg-white/90 backdrop-blur-sm rounded-2xl border border-brass/30 shadow-sm overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-brass/20 bg-gradient-to-r from-brassLight/85 via-washi to-matchaLight/50 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-base sm:text-lg font-bold text-walnut flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-brass inline-block"></span>
+            員工福利制度・夥伴專屬照顧與優惠
+          </h2>
+          <p class="text-xs text-walnutLight mt-0.5">WIRED CHAYA 茶屋 × 蔦屋書店・六大完整福利項目一覽</p>
+        </div>
+        <button id="btnCollapseBenefits" type="button" class="text-xs text-walnutLight hover:text-walnut px-2.5 py-1 rounded-lg bg-white/80 border border-walnut/10">收合福利 ▲</button>
+      </div>
+
+      <div class="p-4 sm:p-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- 1. 飲食補給 -->
+          <div class="rounded-xl bg-washi border border-walnut/12 p-4 hover:border-brass/50 transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-serif font-bold text-sm text-walnut flex items-center gap-1.5">
+                <span class="text-base">🍵</span>飲食補給
+              </span>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-matchaLight text-matcha border border-matcha/20">每日元氣</span>
+            </div>
+            <p class="text-xs text-walnutLight leading-relaxed">每月享有飲料零食零用金，店內用餐享 <strong class="text-walnut">7 折</strong>員工價。</p>
+          </div>
+
+          <!-- 2. 專屬優惠 -->
+          <div class="rounded-xl bg-washi border border-walnut/12 p-4 hover:border-brass/50 transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-serif font-bold text-sm text-walnut flex items-center gap-1.5">
+                <span class="text-base">📚</span>專屬優惠
+              </span>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-brassLight text-walnut border border-brass/30">書店＆商場</span>
+            </div>
+            <p class="text-xs text-walnutLight leading-relaxed">書店員工價購書、<strong class="text-walnut">潤泰 CITYLINK 商場</strong>合作商店員工優惠。</p>
+          </div>
+
+          <!-- 3. 休閒津貼 -->
+          <div class="rounded-xl bg-washi border border-walnut/12 p-4 hover:border-brass/50 transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-serif font-bold text-sm text-walnut flex items-center gap-1.5">
+                <span class="text-base">✈️</span>休閒津貼
+              </span>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-celadonLight text-celadon border border-celadon/25">年度補助</span>
+            </div>
+            <p class="text-xs text-walnutLight leading-relaxed">每年享有 <strong class="text-walnut">5,000～8,000 元</strong>旅遊補助、年度員工聚餐津貼或餐券。</p>
+          </div>
+
+          <!-- 4. 貼心照顧 -->
+          <div class="rounded-xl bg-washi border border-walnut/12 p-4 hover:border-brass/50 transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-serif font-bold text-sm text-walnut flex items-center gap-1.5">
+                <span class="text-base">👔</span>貼心照顧
+              </span>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-matchaLight text-matcha border border-matcha/20">省時省力</span>
+            </div>
+            <p class="text-xs text-walnutLight leading-relaxed">員工制服<strong class="text-walnut">免費送洗</strong>，下班免手洗燙整，省時又省力。</p>
+          </div>
+
+          <!-- 5. 獎金禮品 -->
+          <div class="rounded-xl bg-washi border border-walnut/12 p-4 hover:border-brass/50 transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-serif font-bold text-sm text-walnut flex items-center gap-1.5">
+                <span class="text-base">🎁</span>獎金禮品
+              </span>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-terracottaLight text-terracotta border border-terracotta/25">節慶心意</span>
+            </div>
+            <p class="text-xs text-walnutLight leading-relaxed"><strong class="text-walnut">年終獎金</strong>、三節禮券、勞動節禮券、生日禮券。</p>
+          </div>
+
+          <!-- 6. 完整保障 -->
+          <div class="rounded-xl bg-washi border border-walnut/12 p-4 hover:border-brass/50 transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-serif font-bold text-sm text-walnut flex items-center gap-1.5">
+                <span class="text-base">🛡️</span>完整保障
+              </span>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-indigoFrostLight text-indigoFrost border border-indigoFrost/25">安心守護</span>
+            </div>
+            <p class="text-xs text-walnutLight leading-relaxed">勞保、健保、意外險、職災保險、退休金提撥，另加碼<strong class="text-walnut">員工團保與眷屬團保</strong>。</p>
           </div>
         </div>
       </div>
@@ -356,7 +446,7 @@
                 更換此圖
                 <input id="inputDishPhoto" type="file" accept="image/*" class="hidden" />
               </label>
-              <button id="btnRemovePhoto" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-washiDark text-walnutLight hover:text-terracotta text-xs font-medium transition">恢復插圖</button>
+              <button id="btnRemovePhoto" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-washiDark text-walnutLight hover:text-terracotta text-xs font-medium transition">恢復原圖</button>
             </div>
           </div>
 
@@ -477,9 +567,12 @@
       ];
 
       // ==========================================
-      // 2. GitHub 儲存庫圖片直連對照表（https://github.com/darkjay14/kaohsiung-trip）
+      // 2. 多來源圖片直連對照表（優先同儲存庫 ./，備援 darkjay14/kaohsiung-trip）
       // ==========================================
-      const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/darkjay14/kaohsiung-trip/main/';
+      const GITHUB_FALLBACK_BASES = [
+        './',
+        'https://raw.githubusercontent.com/darkjay14/kaohsiung-trip/main/',
+      ];
 
       const GITHUB_DISH_CANDIDATES = {
         d01: ['洋芋片.png'],
@@ -528,7 +621,13 @@
       function getDishCandidateUrls(dishId) {
         if (customImages[dishId]) return [customImages[dishId]];
         const files = GITHUB_DISH_CANDIDATES[dishId] || [];
-        return files.map((fileName) => GITHUB_RAW_BASE + encodeURIComponent(fileName));
+        const urls = [];
+        GITHUB_FALLBACK_BASES.forEach((base) => {
+          files.forEach((fileName) => {
+            urls.push(base + encodeURIComponent(fileName));
+          });
+        });
+        return urls;
       }
 
       function getDishImageUrl(dishId) {
@@ -869,7 +968,7 @@
         });
       }
 
-      // 圖片載入失敗時依序嘗試候選副檔名（.png / .jpg），全數失敗才切換為和風器皿插圖
+      // 圖片載入失敗時依序嘗試同目錄 ./ 與 GitHub 備援路徑，全數失敗才切換為和風器皿插圖
       window.handleCardImgError = function (imgEl, dishId) {
         const urls = getDishCandidateUrls(dishId);
         const nextIndex = (parseInt(imgEl.dataset.tryIndex || '0', 10)) + 1;
@@ -1336,7 +1435,7 @@
             if (val) mergedSop[item.id] = val;
           });
           const payload = {
-            version: '2.1',
+            version: '2.2',
             exportedAt: new Date().toISOString(),
             fridges,
             sopNotes: mergedSop,
@@ -1374,6 +1473,19 @@
         };
         document.getElementById('btnToggleSpace').addEventListener('click', toggleSpace);
         document.getElementById('btnCollapseSpace').addEventListener('click', toggleSpace);
+
+        // 員工福利面板展開 / 收合與捲動定位
+        const benefitsPanel = document.getElementById('employeeBenefitsPanel');
+        document.getElementById('btnToggleBenefits').addEventListener('click', () => {
+          const wasHidden = benefitsPanel.classList.contains('hidden');
+          benefitsPanel.classList.toggle('hidden');
+          if (wasHidden) {
+            benefitsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+        document.getElementById('btnCollapseBenefits').addEventListener('click', () => {
+          benefitsPanel.classList.add('hidden');
+        });
 
         // 搜尋與站區篩選
         document.getElementById('searchInput').addEventListener('input', renderMenuGrid);
@@ -1449,7 +1561,7 @@
           saveLocalState();
           openDishModal(currentModalDishId);
           renderMenuGrid();
-          showToast('已恢復為 GitHub 菜單原圖');
+          showToast('已恢復為菜單原圖');
         });
 
         // 冰箱彈窗事件
