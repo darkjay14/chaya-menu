@@ -12,11 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
   <meta name="description" content="WIRED CHAYA 茶屋 x TSUTAYA BOOKSTORE 蔦屋書店｜內場新人訓練手冊：41 道餐點、五大站區、冰箱配置與客製紅線。" />
   <meta name="theme-color" content="#221C17" />
-  <!-- 外部影像預連線（僅 hero 與氛圍圖使用，餐點實拍圖仍走 repo 內路徑） -->
+  <!-- Hero 首圖預連線（僅京都八坂塔一張外部影像；餐點實拍圖仍走 repo 內路徑） -->
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
-  <link rel="preconnect" href="https://humanfoodatlas.com" />
-  <link rel="preconnect" href="https://cdn.quehoteles.com" />
-  <link rel="preconnect" href="https://modernandmellow.com" />
 
   <script>
     tailwind.config = {
@@ -196,7 +193,7 @@
       .station-card:hover, .quick-chip:hover { transform: none; }
     }
 
-    /* ===== 高端版 v3：編輯級排版 + 外部影像（僅視覺，不動功能與資料） ===== */
+    /* ===== 高端版 v3：編輯級排版（僅視覺，不動功能與資料；首圖保留京都一張外部影像，其餘皆為純 CSS 背景） ===== */
     :root {
       --gold: #C8A25E; --gold-soft: rgba(200,162,94,.55);
       --ink-deep: #17110D; --hero-shadow: 0 30px 80px -30px rgba(23,17,13,.55);
@@ -214,25 +211,29 @@
     .hero-stat + .hero-stat { border-left: 1px solid rgba(250,247,241,.28); }
     .hero-scroll { animation: heroBob 2.4s ease-in-out infinite; }
     @keyframes heroBob { 0%,100% { transform: translateY(0); opacity: .85; } 50% { transform: translateY(5px); opacity: 1; } }
-    /* 編輯級區段：細金線、眉標、圖說 */
+    /* 編輯級區段：細金線、眉標（純 CSS，不用照片） */
     .ed-eyebrow { letter-spacing: .34em; text-indent: .34em; }
-    .ed-frame { position: relative; overflow: hidden; background: #2A211A; }
-    .ed-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(.22,.61,.36,1), filter 1.1s ease; }
-    .ed-frame:hover img { transform: scale(1.045); }
-    .ed-frame::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(250,247,241,.14); pointer-events: none; }
-    .ed-cap { letter-spacing: .18em; }
-    .ed-band { position: relative; overflow: hidden; background: #221C17; }
-    .ed-band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
-    .ed-band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,17,13,.82) 0%, rgba(23,17,13,.45) 55%, rgba(23,17,13,.25) 100%); }
+    /* 氛圍區：和紙底 + 細線分隔的大字排版，不放照片拼貼 */
+    .atmos-panel { background: rgba(255,255,255,.82); }
+    .atmos-item { position: relative; }
+    .atmos-item::before { content: ""; display: block; width: 40px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); margin-bottom: 1rem; }
+    .atmos-num { font-family: "Noto Serif TC", Georgia, serif; font-weight: 900; color: rgba(200,162,94,.9); letter-spacing: .08em; }
+    @media (min-width: 768px) {
+      .atmos-item + .atmos-item { border-left: 1px solid rgba(34,28,23,.1); }
+    }
+    /* 一期一會帶：深胡桃木漸層 + 極淡麻葉紋 + 金色底線，不放照片 */
+    .ed-band { position: relative; overflow: hidden; background: linear-gradient(120deg, #221C17 0%, #33291F 58%, #1A1512 100%); }
+    .ed-band::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FAF7F1' stroke-opacity='0.05' stroke-width='0.8'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Cpath d='M30 0V60M0 30H60M15 15L45 45M45 15L15 45'/%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; }
+    .ed-band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(200,162,94,.15), transparent); }
     .ed-band .ed-band-inner { position: relative; z-index: 2; }
+    .ed-vertical { display: none; position: absolute; right: 2.5rem; top: 50%; transform: translateY(-50%); z-index: 2; writing-mode: vertical-rl; font-family: "Noto Serif TC", Georgia, serif; font-weight: 700; font-size: 1.5rem; letter-spacing: .35em; color: rgba(200,162,94,.38); pointer-events: none; }
+    @media (min-width: 768px) { .ed-vertical { display: block; } }
     /* 區段標題字階微調：更像雜誌內頁 */
     #kitchenSpacePanel h2, #employeeBenefitsPanel h2 { font-size: 1.3rem; }
     /* 深色頁尾：細金線 + 圖片出處 */
     .footer-lux { background: linear-gradient(180deg, #241C15 0%, #17110D 100%); border-top: 1px solid rgba(200,162,94,.4); }
     @media (prefers-reduced-motion: reduce) {
       .hero-lux > img, .hero-scroll { animation: none !important; }
-      .ed-frame img { transition: none; }
-      .ed-frame:hover img { transform: none; }
     }
     @media (max-width: 640px) {
       .hero-title { letter-spacing: .04em; }
@@ -414,7 +415,7 @@
     </section>
 
 
-    <!-- 高端版：空間氛圍編輯區（外部影像，僅作氛圍點綴；餐點實拍圖不受影響） -->
+    <!-- 空間氛圍：和紙底 + 細線分隔的大字排版，不放照片 -->
     <section class="space-y-4" aria-label="空間氛圍">
       <div class="flex items-end justify-between gap-4 px-1">
         <div>
@@ -423,25 +424,22 @@
         </div>
         <p class="hidden sm:block text-xs text-walnutLight max-w-xs leading-relaxed text-right">蔦屋書店的木質書架、榻榻米庭院與一盞熱茶，就是茶屋的日常風景。</p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        <figure class="ed-frame rounded-[1.75rem] shadow-[0_30px_80px_-30px_rgba(23,17,13,0.55)] aspect-[4/5] md:aspect-auto md:min-h-[540px]">
-          <img src="https://modernandmellow.com/img/image17_den-ideas-for-home_set-up-a-zen-space.jpg" alt="榻榻米和室望向庭院，松樹、苔蘚與白石，低木桌上放著茶具" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
-          <figcaption class="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-black/60 to-transparent text-washi"><span class="ed-cap text-[10px] tracking-widest text-washi/80">ZEN GARDEN</span><p class="font-serif text-base font-bold mt-1">庭院即是風景</p></figcaption>
-        </figure>
-        <div class="grid grid-rows-[1fr_auto] gap-4 sm:gap-5">
-          <figure class="ed-frame rounded-[1.75rem] shadow-sm aspect-[16/10]">
-            <img src="https://cdn.quehoteles.com/hotel-Hotel-Lamp-Light-Books-Sapporo-F437401_6b6c9811423.jpg" alt="木質書店咖啡空間，長桌、吊燈與滿牆書架" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
-            <figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/60 to-transparent text-washi"><span class="ed-cap text-[10px] tracking-widest text-washi/80">BOOK &amp; CAFE</span><p class="font-serif text-sm font-bold mt-0.5">書架旁的咖啡香</p></figcaption>
-          </figure>
-          <div class="grid grid-cols-2 gap-4 sm:gap-5">
-            <figure class="ed-frame rounded-[1.75rem] shadow-sm aspect-square">
-              <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="白色陶瓷茶壺與粗陶茶杯放在木托盤上" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
-              <figcaption class="absolute bottom-0 inset-x-0 p-3.5 bg-gradient-to-t from-black/60 to-transparent text-washi"><p class="font-serif text-xs font-bold">一壺熱茶</p></figcaption>
-            </figure>
-            <figure class="ed-frame rounded-[1.75rem] shadow-sm aspect-square">
-              <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="抹茶拿鐵拉花，木桌上的白色瓷杯" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="object-position: 72% center;" onerror="this.style.display='none'" />
-              <figcaption class="absolute bottom-0 inset-x-0 p-3.5 bg-gradient-to-t from-black/60 to-transparent text-washi"><p class="font-serif text-xs font-bold">抹茶拉花</p></figcaption>
-            </figure>
+      <div class="atmos-panel rounded-[1.75rem] border border-walnut/10 ring-1 ring-walnut/5 shadow-sm overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-3">
+          <div class="atmos-item p-6 sm:p-8">
+            <p class="atmos-num text-sm">01</p>
+            <h3 class="font-serif text-lg font-bold text-walnut mt-3 flex items-center gap-2"><span class="ico-tile text-matcha"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>書架</h3>
+            <p class="text-sm text-walnutLight leading-relaxed mt-2">木質書架與長桌，翻書聲是茶屋的背景音。</p>
+          </div>
+          <div class="atmos-item p-6 sm:p-8 border-t border-walnut/10 md:border-t-0">
+            <p class="atmos-num text-sm">02</p>
+            <h3 class="font-serif text-lg font-bold text-walnut mt-3 flex items-center gap-2"><span class="ico-tile text-matcha"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg></span>庭院</h3>
+            <p class="text-sm text-walnutLight leading-relaxed mt-2">榻榻米、苔蘚與白石，望出去就是一座安靜的庭院。</p>
+          </div>
+          <div class="atmos-item p-6 sm:p-8 border-t border-walnut/10 md:border-t-0">
+            <p class="atmos-num text-sm">03</p>
+            <h3 class="font-serif text-lg font-bold text-walnut mt-3 flex items-center gap-2"><span class="ico-tile text-matcha"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span>熱茶</h3>
+            <p class="text-sm text-walnutLight leading-relaxed mt-2">一壺熱茶、一個茶碗，出餐前先讓自己靜下來。</p>
           </div>
         </div>
       </div>
@@ -532,9 +530,9 @@
     </section>
 
 
-    <!-- 高端版：一期一會影像帶（抹茶茶碗靜物，外部影像；寬幅裁切，載入失敗時保留深色底） -->
+    <!-- 一期一會：深胡桃木漸層 + 淡麻葉紋，不放照片 -->
     <section class="ed-band rounded-[1.75rem] shadow-[0_30px_80px_-30px_rgba(23,17,13,0.55)]" aria-label="一期一會">
-      <img src="https://humanfoodatlas.com/image/11-162.jpg" alt="黑色茶碗盛著起泡的抹茶，旁邊是竹茶筅、抹茶粉與鐵壺" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+      <span class="ed-vertical" aria-hidden="true">一期一會</span>
       <div class="ed-band-inner px-6 sm:px-10 py-12 sm:py-16 text-washi max-w-2xl">
         <p class="ed-eyebrow text-[11px] font-medium text-washi/75">ICHI-GO ICHI-E</p>
         <h2 class="font-serif text-3xl sm:text-4xl font-black tracking-[0.12em] mt-4">一期一會</h2>
@@ -639,7 +637,7 @@
     <p class="mt-1.5 tracking-widest text-washi/50">內場新人訓練手冊</p>
     <div class="w-10 h-px bg-[#C8A25E]/60 mx-auto my-5"></div>
     <p class="opacity-80">所有編輯之 SOP 步驟與冰箱存放筆記，可透過右上角「匯出備份」保存為 JSON 檔案，方便交接與跨裝置還原。</p>
-    <p class="mt-4 text-[11px] leading-relaxed text-washi/45 max-w-2xl mx-auto">氛圍影像：京都八坂塔、茶壺、抹茶拿鐵 — Unsplash（免費授權）・抹茶茶碗 — Human Food Atlas・書店空間 — Lamp Light Books Sapporo・禪庭 — Modern and Mellow。餐點實拍圖仍為店內原圖。</p>
+    <p class="mt-4 text-[11px] leading-relaxed text-washi/45 max-w-2xl mx-auto">首圖：京都八坂塔 — Unsplash（免費授權）。餐點實拍圖仍為店內原圖。</p>
   </footer>
 
   <!-- =========================================================
