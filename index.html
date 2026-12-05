@@ -16,20 +16,20 @@
       theme: {
         extend: {
           colors: {
-            washi: '#F8F6F0',
-            washiDark: '#EFECE3',
-            walnut: '#3E2F26',
-            walnutLight: '#6B5648',
-            matcha: '#4A6B53',
-            matchaLight: '#E8F0EA',
-            brass: '#B58E58',
-            brassLight: '#F4EDE1',
-            terracotta: '#B84A39',
-            terracottaLight: '#FBECE9',
-            celadon: '#4E7D87',
-            celadonLight: '#EAF3F5',
-            indigoFrost: '#374B6E',
-            indigoFrostLight: '#EBF0F7',
+            washi: '#F7F6F3',
+            washiDark: '#ECE9E4',
+            walnut: '#1F1D1B',
+            walnutLight: '#5C5853',
+            matcha: '#3D6B4F',
+            matchaLight: '#E7F0EA',
+            brass: '#C94E05',
+            brassLight: '#FCEFE5',
+            terracotta: '#C0322B',
+            terracottaLight: '#FBEAE8',
+            celadon: '#38727F',
+            celadonLight: '#E8F2F5',
+            indigoFrost: '#2F4A7A',
+            indigoFrostLight: '#E8EEF8',
           },
           fontFamily: {
             serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
@@ -43,9 +43,9 @@
   <style>
     /* 和風麻葉紋（Asanoha）極簡背景暗紋 */
     body {
-      background-color: #F8F6F0;
-      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%233E2F26' stroke-opacity='0.045' stroke-width='0.8'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Cpath d='M30 0V60M0 30H60M15 15L45 45M45 15L15 45'/%3E%3C/g%3E%3C/svg%3E");
-      color: #3E2F26;
+      background-color: #F7F6F3;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231F1D1B' stroke-opacity='0.045' stroke-width='0.8'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Cpath d='M30 0V60M0 30H60M15 15L45 45M45 15L15 45'/%3E%3C/g%3E%3C/svg%3E");
+      color: #1F1D1B;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -55,8 +55,8 @@
     }
     .book-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 24px -8px rgba(62, 47, 38, 0.14);
-      border-color: #B58E58;
+      box-shadow: 0 12px 24px -8px rgba(31, 29, 27, 0.14);
+      border-color: #C94E05;
     }
 
     /* 客製化捲軸 */
@@ -65,14 +65,14 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #EFECE3;
+      background: #ECE9E4;
     }
     ::-webkit-scrollbar-thumb {
-      background: #C4B6A6;
+      background: #C9C5BF;
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #8D7B6C;
+      background: #8F8A84;
     }
 
     /* 隱藏水平捲動條但維持可滑動 */
@@ -87,12 +87,58 @@
     /* 書籍跨頁中線效果（桌面版） */
     @media (min-width: 768px) {
       .book-spine {
-        background-image: linear-gradient(90deg, rgba(62,47,38,0) 0%, rgba(62,47,38,0.06) 49%, rgba(62,47,38,0.12) 50%, rgba(62,47,38,0.04) 51%, rgba(62,47,38,0) 100%);
+        background-image: linear-gradient(90deg, rgba(31, 29, 27,0) 0%, rgba(31, 29, 27,0.06) 49%, rgba(31, 29, 27,0.12) 50%, rgba(31, 29, 27,0.04) 51%, rgba(31, 29, 27,0) 100%);
       }
+    }
+
+    /* ===== 美化補充 ===== */
+    /* 線條圖示（取代 emoji） */
+    .ico { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; }
+    .ico-tile { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 0.5rem; background: #fff; border: 1px solid rgba(31, 29, 27,0.1); font-size: 1rem; }
+    /* 標題斷行平衡、數字等寬 */
+    h1, h2, h3 { text-wrap: balance; }
+    #resultCount, .cat-tab, .station-card { font-variant-numeric: tabular-nums; }
+    /* 鍵盤焦點 */
+    :focus-visible { outline: 2px solid #C94E05; outline-offset: 2px; }
+    /* 紅線快篩啟用時，字色確保為淺色（避免被各色文字類別蓋掉） */
+    .quick-chip.bg-walnut, .quick-chip.bg-walnut:hover { background-color: #1F1D1B; color: #F7F6F3; }
+    /* 觸控裝置：按鈕至少 40px 高，單手操作較好按 */
+    @media (pointer: coarse) {
+      .quick-chip, .cat-tab, #btnResetFilters, #btnCollapseSpace, #btnCollapseBenefits { min-height: 40px; }
+    }
+    /* 提示吐司避開手機底部手勢列 */
+    #toast { bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+    /* 減少動態 */
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+      .book-card:hover { transform: none; }
     }
   </style>
 </head>
 <body class="font-sans min-h-screen flex flex-col selection:bg-brassLight selection:text-walnut">
+
+  <!-- 圖示精靈（取代 emoji，各裝置顯示一致） -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></symbol>
+    <symbol id="i-ice" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a4.5 4.5 0 01-4.5 4.5h-2A4.5 4.5 0 015 14V9zM16 10.5h1.3a2.2 2.2 0 010 4.4h-1.5M8 3.5c0 1.2 1 1.2 1 2.4M12 3.5c0 1.2 1 1.2 1 2.4M6 20.5h9"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.5 11h17a8.5 8.5 0 01-17 0zM8.5 21h7M14 3.5l3 5.5M17.5 3l3 5.5"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10.5h16V15a5 5 0 01-5 5H9a5 5 0 01-5-5v-4.5zM2 12h2M20 12h2M6.5 10.5C6.5 7.5 9 5.5 12 5.5s5.5 2 5.5 5M12 3.2v2.3"/></symbol>
+    <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M3 19.5h18M4.5 16.5a7.5 7.5 0 0115 0h-15zM12 9V7M10.3 7h3.4"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.3 4 5.5 6.8 5.5 10a5.5 5.5 0 01-11 0c0-3.2 2.2-6 5.5-10zM9.3 14.6a2.7 2.7 0 002.2 2.5"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM5.6 18.4L18.4 5.6"/></symbol>
+    <symbol id="i-sauce" viewBox="0 0 24 24"><path d="M8 3.5h8v3H8zM7 6.5h10l1 3.5v8a2.5 2.5 0 01-2.5 2.5h-7A2.5 2.5 0 016 18v-8l1-3.5zM9.5 14h5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10.5 10 5 19.5 4.5 19 14 13.5 19 5 19zM5 19c2-4 5-7 9-9.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l9 4.5-9 4.5L3 8l9-4.5zM3 12.5l9 4.5 9-4.5M3 17l9 4.5 9-4.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8l9.3 16.2H2.7L12 3.8zM12 10v4.5M12 17.4v.1"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l.9-4L16.3 4.6a2.1 2.1 0 013 3L7.9 19 4 20zM14.5 6.4l3 3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M6.5 3H18v15H6.5A1.5 1.5 0 005 19.5v-15A1.5 1.5 0 016.5 3zM5 19.5A1.5 1.5 0 006.5 21H18v-3"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 3L3 10.2l6.8 2.9L12.7 21 21 3zM9.8 13.1L21 3"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 3.5L3 6.5l2.2 4 2.8-1.3V20.5h8V9.2l2.8 1.3 2.2-4-5.5-3a3.6 3.6 0 01-7 0z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9.5H4zM3 7.5h18V11H3zM12 7.5v13M12 7.5C10 7.5 7.8 6.8 7.8 5.2S10.5 3.3 12 7.5c1.5-4.2 4.2-3.8 4.2-2.3S14 7.5 12 7.5z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8V12c0 4.3-3 7.6-7.5 9-4.5-1.4-7.5-4.7-7.5-9V5.8L12 3zM9 12l2.2 2.2L15.2 10"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </svg>
 
   <!-- 頂部蔦屋茶屋書腰橫幅 -->
   <div class="bg-walnut text-washi text-xs tracking-widest py-2 px-4 border-b border-brass/40">
@@ -101,32 +147,32 @@
         <span class="inline-block w-2 h-2 rounded-full bg-brass"></span>
         <span class="font-serif">BOOK &amp; CAFE｜編譯和食・內場實務指南</span>
       </div>
-      <div class="flex items-center gap-3 text-[11px] text-washi/80">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] tracking-normal text-washi/80 whitespace-nowrap">
         <span>全品項 41 道</span>
-        <span>•</span>
+        <span class="hidden sm:inline">•</span>
         <span>5 大站區</span>
-        <span>•</span>
+        <span class="hidden sm:inline">•</span>
         <span>8 台冰箱配置</span>
-        <span>•</span>
+        <span class="hidden sm:inline">•</span>
         <span>員工福利指南</span>
       </div>
     </div>
   </div>
 
   <!-- 主導覽列與品牌識別 -->
-  <header class="sticky top-0 z-30 bg-washi/95 backdrop-blur-md border-b border-walnut/10 shadow-sm">
+  <header class="sm:sticky sm:top-0 z-30 bg-washi/95 backdrop-blur-md border-b border-walnut/10 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <!-- 品牌雙識別 Logo -->
       <div class="flex items-center gap-3.5">
         <div class="w-11 h-11 rounded-xl bg-walnut text-washi flex items-center justify-center shadow-md border border-brass/50 shrink-0">
           <!-- 蔦屋 T 字書脊格柵 × 茶屋印章 SVG -->
           <svg viewBox="0 0 44 44" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Brand Logo">
-            <rect x="4" y="5" width="36" height="5" rx="1.2" fill="#B58E58" />
-            <rect x="19.5" y="12" width="5" height="27" rx="1.2" fill="#F8F6F0" />
+            <rect x="4" y="5" width="36" height="5" rx="1.2" fill="#C94E05" />
+            <rect x="19.5" y="12" width="5" height="27" rx="1.2" fill="#F7F6F3" />
             <rect x="7" y="14" width="9" height="10" rx="1.5" stroke="#85A98F" stroke-width="1.6" />
             <text x="11.5" y="21.5" text-anchor="middle" fill="#85A98F" font-size="7" font-family="Noto Serif TC, serif" font-weight="700">茶</text>
-            <rect x="28" y="26" width="9" height="10" rx="1.5" stroke="#B58E58" stroke-width="1.6" />
-            <text x="32.5" y="33.5" text-anchor="middle" fill="#B58E58" font-size="7" font-family="Noto Serif TC, serif" font-weight="700">屋</text>
+            <rect x="28" y="26" width="9" height="10" rx="1.5" stroke="#C94E05" stroke-width="1.6" />
+            <text x="32.5" y="33.5" text-anchor="middle" fill="#C94E05" font-size="7" font-family="Noto Serif TC, serif" font-weight="700">屋</text>
           </svg>
         </div>
         <div>
@@ -134,31 +180,31 @@
             <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wider text-walnut">WIRED CHAYA 茶屋</h1>
             <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-matchaLight text-matcha border border-matcha/20">內場新人手冊</span>
           </div>
-          <p class="text-xs text-walnutLight tracking-wide mt-0.5">TSUTAYA BOOKSTORE 蔦屋書店和風美學・標準作業與客製紅線</p>
+          <p class="text-[11px] sm:text-xs leading-snug text-walnutLight tracking-wide mt-0.5">TSUTAYA BOOKSTORE 蔦屋書店和風美學・標準作業與客製紅線</p>
         </div>
       </div>
 
       <!-- 右側工具按鈕 -->
-      <div class="flex flex-wrap items-center gap-2 self-end sm:self-auto">
-        <a href="https://www.tsutaya.com.tw/wired/images/menu/2607_WiredChaya.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs font-medium bg-matchaLight hover:bg-matcha hover:text-washi text-matcha border border-matcha/30 transition flex items-center gap-1.5" title="開啟台灣蔦屋 WIRED CHAYA 官方菜單 PDF">
+      <div class="grid grid-cols-5 sm:flex sm:flex-wrap items-stretch sm:items-center gap-1.5 sm:gap-2">
+        <a href="https://www.tsutaya.com.tw/wired/images/menu/2607_WiredChaya.pdf" target="_blank" rel="noopener noreferrer" class="px-1 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-medium bg-matchaLight hover:bg-matcha hover:text-washi text-matcha border border-matcha/30 transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 leading-tight" title="開啟台灣蔦屋 WIRED CHAYA 官方菜單 PDF">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-          <span>官網菜單 PDF</span>
+          <span class="sm:hidden">官網菜單</span><span class="hidden sm:inline">官網菜單 PDF</span>
         </a>
-        <button id="btnToggleSpace" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-washiDark hover:bg-brassLight text-walnut border border-walnut/15 transition flex items-center gap-1.5">
+        <button id="btnToggleSpace" type="button" class="px-1 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-medium bg-washiDark hover:bg-brassLight text-walnut border border-walnut/15 transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 leading-tight">
           <svg class="w-4 h-4 text-matcha" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
           <span>空間與冰箱</span>
         </button>
-        <button id="btnToggleBenefits" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-brassLight hover:bg-brass hover:text-washi text-walnut border border-brass/35 transition flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-brass" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+        <button id="btnToggleBenefits" type="button" class="px-1 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-medium bg-brassLight hover:bg-brass hover:text-washi text-walnut border border-brass/35 transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 leading-tight">
+          <svg class="ico text-brass" style="width:1rem;height:1rem" aria-hidden="true"><use href="#i-gift"/></svg>
           <span>員工福利</span>
         </button>
-        <button id="btnExportJson" type="button" class="px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-brassLight text-walnut border border-walnut/15 transition flex items-center gap-1.5" title="匯出 SOP 筆記、冰箱配置與圖片備份">
+        <button id="btnExportJson" type="button" class="px-1 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-medium bg-white hover:bg-brassLight text-walnut border border-walnut/15 transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 leading-tight" title="匯出 SOP 筆記、冰箱配置與圖片備份">
           <svg class="w-4 h-4 text-brass" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-          <span class="hidden sm:inline">匯出備份</span>
+          <span>匯出備份</span>
         </button>
-        <label class="px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-brassLight text-walnut border border-walnut/15 transition flex items-center gap-1.5 cursor-pointer" title="匯入先前備份的 JSON 檔案">
+        <label class="px-1 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-medium bg-white hover:bg-brassLight text-walnut border border-walnut/15 transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 leading-tight cursor-pointer" title="匯入先前備份的 JSON 檔案">
           <svg class="w-4 h-4 text-matcha" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
-          <span class="hidden sm:inline">還原備份</span>
+          <span>還原備份</span>
           <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
         </label>
       </div>
@@ -203,7 +249,7 @@
             <!-- 左側 4 台冷藏 -->
             <div class="rounded-xl bg-celadonLight/60 border border-celadon/25 p-3">
               <div class="text-xs font-bold text-celadon mb-2 flex items-center justify-between">
-                <span>❄️ 左側冷藏區（Chiller L1 – L4）</span>
+                <span class="inline-flex items-center gap-1.5"><svg class="ico" aria-hidden="true"><use href="#i-snow"/></svg>左側冷藏區（Chiller L1 – L4）</span>
                 <span class="text-[11px] font-normal opacity-80">0°C ~ 4°C</span>
               </div>
               <div id="fridgeLeftGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
@@ -211,7 +257,7 @@
             <!-- 右側 4 台冷凍 -->
             <div class="rounded-xl bg-indigoFrostLight/60 border border-indigoFrost/25 p-3">
               <div class="text-xs font-bold text-indigoFrost mb-2 flex items-center justify-between">
-                <span>🧊 右側冷凍區（Freezer R1 – R4）</span>
+                <span class="inline-flex items-center gap-1.5"><svg class="ico" aria-hidden="true"><use href="#i-ice"/></svg>右側冷凍區（Freezer R1 – R4）</span>
                 <span class="text-[11px] font-normal opacity-80">-18°C 以下</span>
               </div>
               <div id="fridgeRightGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
@@ -240,7 +286,7 @@
           <div class="rounded-xl bg-washi border border-walnut/12 p-4 hover:border-brass/50 transition">
             <div class="flex items-center justify-between mb-2">
               <span class="font-serif font-bold text-sm text-walnut flex items-center gap-1.5">
-                <span class="text-base">🍵</span>飲食補給
+                <span class="ico-tile text-matcha"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span>飲食補給
               </span>
               <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-matchaLight text-matcha border border-matcha/20">每日元氣</span>
             </div>
@@ -251,7 +297,7 @@
           <div class="rounded-xl bg-washi border border-walnut/12 p-4 hover:border-brass/50 transition">
             <div class="flex items-center justify-between mb-2">
               <span class="font-serif font-bold text-sm text-walnut flex items-center gap-1.5">
-                <span class="text-base">📚</span>專屬優惠
+                <span class="ico-tile text-[#B5470A]"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>專屬優惠
               </span>
               <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-brassLight text-walnut border border-brass/30">書店＆商場</span>
             </div>
@@ -262,7 +308,7 @@
           <div class="rounded-xl bg-washi border border-walnut/12 p-4 hover:border-brass/50 transition">
             <div class="flex items-center justify-between mb-2">
               <span class="font-serif font-bold text-sm text-walnut flex items-center gap-1.5">
-                <span class="text-base">✈️</span>休閒津貼
+                <span class="ico-tile text-celadon"><svg class="ico" aria-hidden="true"><use href="#i-plane"/></svg></span>休閒津貼
               </span>
               <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-celadonLight text-celadon border border-celadon/25">年度補助</span>
             </div>
@@ -273,7 +319,7 @@
           <div class="rounded-xl bg-washi border border-walnut/12 p-4 hover:border-brass/50 transition">
             <div class="flex items-center justify-between mb-2">
               <span class="font-serif font-bold text-sm text-walnut flex items-center gap-1.5">
-                <span class="text-base">👔</span>貼心照顧
+                <span class="ico-tile text-matcha"><svg class="ico" aria-hidden="true"><use href="#i-shirt"/></svg></span>貼心照顧
               </span>
               <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-matchaLight text-matcha border border-matcha/20">省時省力</span>
             </div>
@@ -284,7 +330,7 @@
           <div class="rounded-xl bg-washi border border-walnut/12 p-4 hover:border-brass/50 transition">
             <div class="flex items-center justify-between mb-2">
               <span class="font-serif font-bold text-sm text-walnut flex items-center gap-1.5">
-                <span class="text-base">🎁</span>獎金禮品
+                <span class="ico-tile text-terracotta"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg></span>獎金禮品
               </span>
               <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-terracottaLight text-terracotta border border-terracotta/25">節慶心意</span>
             </div>
@@ -295,7 +341,7 @@
           <div class="rounded-xl bg-washi border border-walnut/12 p-4 hover:border-brass/50 transition">
             <div class="flex items-center justify-between mb-2">
               <span class="font-serif font-bold text-sm text-walnut flex items-center gap-1.5">
-                <span class="text-base">🛡️</span>完整保障
+                <span class="ico-tile text-indigoFrost"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>完整保障
               </span>
               <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-indigoFrostLight text-indigoFrost border border-indigoFrost/25">安心守護</span>
             </div>
@@ -336,17 +382,17 @@
       <!-- 快速紅線檢核標籤 -->
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-walnut/10">
         <span class="text-xs font-medium text-walnutLight mr-1">快速紅線排查：</span>
-        <button type="button" data-chip="noCustom" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-terracotta/30 text-terracotta hover:bg-terracottaLight transition">
-          🚫 不可客製／固定熟度
+        <button type="button" data-chip="noCustom" class="quick-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-terracotta/30 text-terracotta hover:bg-terracottaLight transition">
+          <svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg>不可客製／固定熟度
         </button>
-        <button type="button" data-chip="refill" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-brass/40 text-walnut hover:bg-brassLight transition">
-          🥣 續醬／加購規則
+        <button type="button" data-chip="refill" class="quick-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-brass/40 text-walnut hover:bg-brassLight transition">
+          <svg class="ico" aria-hidden="true"><use href="#i-sauce"/></svg>續醬／加購規則
         </button>
-        <button type="button" data-chip="veg" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-matcha/35 text-matcha hover:bg-matchaLight transition">
-          🌿 蔬食／全素注意
+        <button type="button" data-chip="veg" class="quick-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-matcha/35 text-matcha hover:bg-matchaLight transition">
+          <svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg>蔬食／全素注意
         </button>
-        <button type="button" data-chip="layered" class="quick-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-celadon/35 text-celadon hover:bg-celadonLight transition">
-          🍱 由底至頂依序組裝
+        <button type="button" data-chip="layered" class="quick-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-celadon/35 text-celadon hover:bg-celadonLight transition">
+          <svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>由底至頂依序組裝
         </button>
       </div>
     </section>
@@ -364,7 +410,7 @@
 
     <!-- 空狀態提示 -->
     <div id="emptyState" class="hidden bg-white/80 rounded-2xl border border-dashed border-walnut/25 p-10 text-center space-y-3">
-      <div class="text-3xl">🍵</div>
+      <div class="flex justify-center text-brass"><svg class="ico" style="width:2.2rem;height:2.2rem" aria-hidden="true"><use href="#i-cup"/></svg></div>
       <h3 class="font-serif text-base font-bold text-walnut">找不到符合條件的餐點</h3>
       <p class="text-xs text-walnutLight">請嘗試清除搜尋關鍵字或切換其他站區與紅線條件。</p>
       <button id="btnEmptyReset" type="button" class="px-4 py-2 rounded-xl bg-walnut text-washi text-xs font-medium hover:bg-walnutLight transition">顯示全部 41 道餐點</button>
@@ -453,14 +499,14 @@
           <!-- 客製化紅線與注意事項 -->
           <div id="modalAlertsBox" class="hidden rounded-xl bg-terracottaLight border border-terracotta/30 p-4 space-y-1.5">
             <div class="text-xs font-bold text-terracotta flex items-center gap-1.5">
-              <span>⚠️ 客製化紅線・現場必背提醒</span>
+              <span class="inline-flex items-center gap-1.5"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>客製化紅線・現場必背提醒</span>
             </div>
             <ul id="modalAlertsList" class="text-xs text-walnut space-y-1 list-disc pl-4 leading-relaxed"></ul>
           </div>
 
           <!-- 續醬與加購規則 -->
           <div id="modalRefillBox" class="hidden rounded-xl bg-brassLight/80 border border-brass/35 p-3.5 space-y-1">
-            <div class="text-xs font-bold text-walnut">🥣 續醬／加購規則</div>
+            <div class="text-xs font-bold text-walnut flex items-center gap-1.5"><svg class="ico" aria-hidden="true"><use href="#i-sauce"/></svg>續醬／加購規則</div>
             <p id="modalRefillText" class="text-xs text-walnutLight leading-relaxed"></p>
           </div>
         </div>
@@ -470,7 +516,7 @@
           <!-- 由底至頂組裝順序（蒸飯類專屬） -->
           <div id="modalLayersBox" class="hidden rounded-xl bg-celadonLight/70 border border-celadon/30 p-4 space-y-2">
             <div class="text-xs font-bold text-celadon flex items-center gap-1.5">
-              <span>🍱 由底至頂組裝順序（不可顛倒）</span>
+              <span class="inline-flex items-center gap-1.5"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>由底至頂組裝順序（不可顛倒）</span>
             </div>
             <ol id="modalLayersList" class="text-xs text-walnut space-y-1 list-decimal pl-4 leading-relaxed font-medium"></ol>
           </div>
@@ -484,7 +530,7 @@
           <!-- 製作方法 SOP（可編輯補填） -->
           <div class="space-y-2 pt-2 border-t border-walnut/10">
             <div class="flex items-center justify-between">
-              <label for="modalSopInput" class="font-serif text-sm font-bold text-walnut">📝 製作方法與出餐 SOP</label>
+              <label for="modalSopInput" class="font-serif text-sm font-bold text-walnut inline-flex items-center gap-1.5"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg>製作方法與出餐 SOP</label>
               <span class="text-[11px] text-walnutLight">可記錄火候、秒數、擺盤細節</span>
             </div>
             <textarea id="modalSopInput" rows="5" placeholder="例如：&#10;1. 備料與預熱步驟...&#10;2. 烹調時間 / 溫度標準...&#10;3. 出餐擺盤與喊單提醒..." class="w-full rounded-xl bg-white border border-walnut/20 p-3 text-xs sm:text-sm text-walnut placeholder:text-walnutLight/50 focus:outline-none focus:ring-2 focus:ring-matcha/40 focus:border-matcha leading-relaxed"></textarea>
@@ -509,7 +555,7 @@
           <h3 id="fridgeModalTitle" class="font-serif font-bold text-base">編輯冰箱配置</h3>
           <p id="fridgeModalSub" class="text-[11px] opacity-85">記錄此台冰箱的標準存放分層與物料</p>
         </div>
-        <button id="btnCloseFridgeModal" type="button" class="p-1 rounded-lg hover:bg-white/15">✕</button>
+        <button id="btnCloseFridgeModal" type="button" class="p-1 rounded-lg hover:bg-white/15" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
       <div class="p-5 space-y-4">
         <div>
@@ -539,12 +585,21 @@
       // ==========================================
       // 1. 站區、分類與冰箱基礎資料
       // ==========================================
+      // 圖示與分類色
+      const ico = (name, cls = '') => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+      const CAT_BAR = {
+        '甜點與鬆餅': 'bg-matcha',
+        '主食、烏龍麵與蒸飯': 'bg-brass',
+        '單品小食與沙拉': 'bg-celadon',
+        '鍋物與兒童餐': 'bg-terracotta',
+      };
+
       const STATIONS = [
-        { id: '甜點區', name: '甜點區', icon: '🍵', desc: '鬆餅、蛋糕捲、蕨餅、布丁與冰淇淋擺盤', color: 'bg-matchaLight/70 border-matcha/30 text-walnut' },
-        { id: '炸檯麵區', name: '炸檯麵區', icon: '🍤', desc: '烏龍麵、咖哩豬排、炸雞餐、薯條、石鍋飯與兒童餐', color: 'bg-brassLight/80 border-brass/35 text-walnut' },
-        { id: '鐵板火鍋區', name: '鐵板火鍋區', icon: '🍲', desc: '鍋物、和風蒸飯、牛排丼與紙包鮭魚', color: 'bg-terracottaLight/70 border-terracotta/30 text-walnut' },
-        { id: '前台傳菜區', name: '前台傳菜區', icon: '🥗', desc: '前菜三品、涼拌豆腐、沙拉及蒸飯最後裝飾', color: 'bg-celadonLight/80 border-celadon/30 text-walnut' },
-        { id: '洗碗區', name: '洗碗區', icon: '🧼', desc: '木蒸籠、鑄鐵鍋、和風器皿清洗與歸位動線', color: 'bg-washiDark border-walnut/20 text-walnut' },
+        { id: '甜點區', name: '甜點區', icon: 'cup', accent: 'text-matcha', desc: '鬆餅、蛋糕捲、蕨餅、布丁與冰淇淋擺盤', color: 'bg-matchaLight/70 border-matcha/30 text-walnut' },
+        { id: '炸檯麵區', name: '炸檯麵區', icon: 'bowl', accent: 'text-[#8A6A3A]', desc: '烏龍麵、咖哩豬排、炸雞餐、薯條、石鍋飯與兒童餐', color: 'bg-brassLight/80 border-brass/35 text-walnut' },
+        { id: '鐵板火鍋區', name: '鐵板火鍋區', icon: 'pot', accent: 'text-terracotta', desc: '鍋物、和風蒸飯、牛排丼與紙包鮭魚', color: 'bg-terracottaLight/70 border-terracotta/30 text-walnut' },
+        { id: '前台傳菜區', name: '前台傳菜區', icon: 'cloche', accent: 'text-celadon', desc: '前菜三品、涼拌豆腐、沙拉及蒸飯最後裝飾', color: 'bg-celadonLight/80 border-celadon/30 text-walnut' },
+        { id: '洗碗區', name: '洗碗區', icon: 'drop', accent: 'text-walnutLight', desc: '木蒸籠、鑄鐵鍋、和風器皿清洗與歸位動線', color: 'bg-washiDark border-walnut/20 text-walnut' },
       ];
 
       const CATEGORIES = [
@@ -1125,8 +1180,8 @@
           return `
             <button type="button" data-station="${st.id}" class="station-card text-left p-3 rounded-xl border transition ${st.color} ${isActive ? 'ring-2 ring-walnut shadow-md scale-[1.01]' : 'hover:shadow-sm opacity-90 hover:opacity-100'}">
               <div class="flex items-center justify-between gap-1">
-                <span class="font-serif font-bold text-sm">${st.icon} ${st.name}</span>
-                <span class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/70 font-medium">${count} 道</span>
+                <span class="font-serif font-bold text-[13px] sm:text-sm flex items-center gap-1 sm:gap-1.5 min-w-0 whitespace-nowrap">${ico(st.icon, st.accent)}${st.name}</span>
+                <span class="text-[10px] sm:text-[11px] px-1 sm:px-1.5 py-0.5 rounded-md bg-white/70 font-medium whitespace-nowrap shrink-0">${count} 道</span>
               </div>
               <p class="text-[11px] opacity-80 mt-1 line-clamp-2 leading-snug">${st.desc}</p>
             </button>
@@ -1198,7 +1253,7 @@
                 ? 'bg-walnut text-washi border-walnut shadow-sm'
                 : 'bg-washi text-walnutLight border-walnut/15 hover:bg-brassLight hover:text-walnut'
             }">
-              ${cat.label} <span class="ml-1 opacity-75">(${count})</span>
+              ${cat.id !== 'ALL' ? `<span class="inline-block w-1.5 h-1.5 rounded-full mr-1.5 align-middle ${CAT_BAR[cat.id]}"></span>` : ''}${cat.label} <span class="ml-1 opacity-75">(${count})</span>
             </button>
           `;
         }).join('');
@@ -1258,6 +1313,7 @@
 
           return `
             <article data-id="${item.id}" class="book-card dish-card cursor-pointer bg-white rounded-2xl border border-walnut/12 overflow-hidden flex flex-col shadow-sm">
+              <div class="h-1 ${CAT_BAR[item.category] || 'bg-brass'}"></div>
               <!-- 視覺封面 -->
               <div class="relative aspect-[16/10] w-full bg-washiDark overflow-hidden">
                 ${
@@ -1281,9 +1337,9 @@
 
                 <!-- 標籤列 -->
                 <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-walnut/10">
-                  ${hasAlert ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-terracottaLight text-terracotta border border-terracotta/25">⚠️ 紅線注意</span>` : ''}
-                  ${item.refill ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-brassLight text-walnut border border-brass/30">🥣 續醬/加購</span>` : ''}
-                  ${item.layers.length > 0 ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-celadonLight text-celadon border border-celadon/25">🍱 依序組裝</span>` : ''}
+                  ${hasAlert ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-terracottaLight text-terracotta border border-terracotta/25 inline-flex items-center gap-1">${ico('alert')}紅線注意</span>` : ''}
+                  ${item.refill ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-brassLight text-walnut border border-brass/30 inline-flex items-center gap-1">${ico('sauce')}續醬/加購</span>` : ''}
+                  ${item.layers.length > 0 ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-celadonLight text-celadon border border-celadon/25 inline-flex items-center gap-1">${ico('layers')}依序組裝</span>` : ''}
                   <span class="ml-auto text-[11px] text-matcha font-medium">查看作法 →</span>
                 </div>
               </div>
