@@ -9,27 +9,34 @@
   <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+  <meta name="description" content="WIRED CHAYA 茶屋 x TSUTAYA BOOKSTORE 蔦屋書店｜內場新人訓練手冊：41 道餐點、五大站區、冰箱配置與客製紅線。" />
+  <meta name="theme-color" content="#221C17" />
+  <!-- 外部影像預連線（僅 hero 與氛圍圖使用，餐點實拍圖仍走 repo 內路徑） -->
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="preconnect" href="https://humanfoodatlas.com" />
+  <link rel="preconnect" href="https://cdn.quehoteles.com" />
+  <link rel="preconnect" href="https://modernandmellow.com" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            washi: '#F7F6F3',
-            washiDark: '#ECE9E4',
-            walnut: '#1F1D1B',
-            walnutLight: '#5C5853',
-            matcha: '#3D6B4F',
-            matchaLight: '#E7F0EA',
-            brass: '#C94E05',
-            brassLight: '#FCEFE5',
-            terracotta: '#C0322B',
-            terracottaLight: '#FBEAE8',
-            celadon: '#38727F',
-            celadonLight: '#E8F2F5',
-            indigoFrost: '#2F4A7A',
-            indigoFrostLight: '#E8EEF8',
+            washi: '#FAF7F1',
+            washiDark: '#EDE7DA',
+            walnut: '#221C17',
+            walnutLight: '#6A5F55',
+            matcha: '#365F46',
+            matchaLight: '#E5EFE7',
+            brass: '#B84E0B',
+            brassLight: '#FBEEDF',
+            terracotta: '#A93226',
+            terracottaLight: '#FAE9E6',
+            celadon: '#316A76',
+            celadonLight: '#E7F1F4',
+            indigoFrost: '#2E4A75',
+            indigoFrostLight: '#E7EDF7',
           },
           fontFamily: {
             serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
@@ -113,6 +120,124 @@
       * { transition: none !important; animation: none !important; }
       .book-card:hover { transform: none; }
     }
+
+    /* ===== 美化 v2：和風書冊精煉層（僅視覺，不動功能） ===== */
+    :root {
+      --paper: #FAF7F1; --ink: #221C17; --ink-soft: #6A5F55;
+      --brass-v2: #B84E0B; --matcha-v2: #365F46;
+      --card-shadow: 0 1px 2px rgba(34,28,23,.05), 0 10px 28px -18px rgba(34,28,23,.28);
+      --card-shadow-hover: 0 2px 4px rgba(34,28,23,.06), 0 18px 36px -16px rgba(34,28,23,.32);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(1100px 420px at 50% -8%, rgba(184,78,11,.07), transparent 62%),
+        radial-gradient(900px 360px at 92% 0%, rgba(54,95,70,.06), transparent 60%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23221C17' stroke-opacity='0.038' stroke-width='0.8'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Cpath d='M30 0V60M0 30H60M15 15L45 45M45 15L15 45'/%3E%3C/g%3E%3C/svg%3E");
+      line-height: 1.65;
+    }
+    h1, h2, h3 { letter-spacing: .02em; }
+    h1 { font-weight: 900; }
+    ::selection { background: #FBEEDF; color: #221C17; }
+    :focus-visible { outline: 2px solid #B84E0B; outline-offset: 3px; border-radius: 6px; }
+    /* 書冊卡片：更柔的陰影、圖片微縮放、底部細金線 */
+    .book-card {
+      box-shadow: var(--card-shadow);
+      border-radius: 1.4rem;
+      overflow: hidden;
+    }
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: rgba(184,78,11,.55);
+    }
+    .book-card img { transition: transform .5s cubic-bezier(.22,.61,.36,1), filter .5s ease; }
+    .book-card:hover img { transform: scale(1.045); }
+    .dish-card { position: relative; }
+    .dish-card::after {
+      content: ""; position: absolute; left: 1rem; right: 1rem; bottom: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184,78,11,.35), transparent);
+      pointer-events: none;
+    }
+    /* 站區卡片與分類標籤：更精緻的 pill 與按壓回饋 */
+    .station-card { border-radius: 1rem; box-shadow: 0 1px 2px rgba(34,28,23,.04); }
+    .station-card:hover { transform: translateY(-2px); box-shadow: var(--card-shadow); }
+    .station-card:active, .cat-tab:active, .quick-chip:active { transform: translateY(0) scale(.98); }
+    .cat-tab { border-radius: 999px; padding: .6rem 1rem; box-shadow: 0 1px 2px rgba(34,28,23,.04); }
+    .cat-tab:hover { box-shadow: var(--card-shadow); }
+    .quick-chip { border-radius: 999px; padding: .45rem .9rem; box-shadow: 0 1px 2px rgba(34,28,23,.04); }
+    .quick-chip:hover { transform: translateY(-1px); box-shadow: var(--card-shadow); }
+    /* 區段面板：紙面層次、標題前綴細線 */
+    section { scroll-margin-top: 96px; }
+    #kitchenSpacePanel, #employeeBenefitsPanel { box-shadow: var(--card-shadow); }
+    #kitchenSpacePanel h2, #employeeBenefitsPanel h2 { letter-spacing: .04em; }
+    /* 冰箱格子： hover 更明確 */
+    .fridge-btn { border-radius: .9rem; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .fridge-btn:hover { transform: translateY(-2px); box-shadow: var(--card-shadow); }
+    /* 彈窗：更圓潤、標頭漸層、圖片圓角 */
+    #dishModal > div, #fridgeModal > div { border-radius: 1.6rem; }
+    #dishModal .bg-walnut { background: linear-gradient(120deg, #221C17 0%, #33291F 68%, #3A2E22 100%); }
+    /* 輸入框與按鈕：更柔的 focus 環 */
+    #searchInput, #stationSelect, #modalSopInput, #fridgeNoteInput { box-shadow: 0 1px 2px rgba(34,28,23,.04); }
+    #searchInput:focus, #stationSelect:focus, #modalSopInput:focus, #fridgeNoteInput:focus {
+      box-shadow: 0 0 0 3px rgba(184,78,11,.16); border-color: rgba(184,78,11,.55);
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    header { box-shadow: 0 1px 0 rgba(34,28,23,.06), 0 10px 30px -22px rgba(34,28,23,.35); }
+    /* 手機版：留白與觸控更寬鬆 */
+    @media (max-width: 640px) {
+      main { padding-left: 1rem; padding-right: 1rem; }
+      .book-card h3 { font-size: 1.02rem; }
+      #categoryTabs { padding-bottom: .35rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .book-card:hover img { transform: none; }
+      .station-card:hover, .quick-chip:hover { transform: none; }
+    }
+
+    /* ===== 高端版 v3：編輯級排版 + 外部影像（僅視覺，不動功能與資料） ===== */
+    :root {
+      --gold: #C8A25E; --gold-soft: rgba(200,162,94,.55);
+      --ink-deep: #17110D; --hero-shadow: 0 30px 80px -30px rgba(23,17,13,.55);
+    }
+    /* Hero：全幅京都黃昏影像 + 深色漸層 + 大留白 */
+    .hero-lux { position: relative; overflow: hidden; background: linear-gradient(160deg, #221C17 0%, #33291F 55%, #1A1512 100%); }
+    .hero-lux > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; animation: heroZoom 26s ease-in-out infinite alternate; }
+    .hero-lux::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,17,13,.42) 0%, rgba(23,17,13,.18) 42%, rgba(23,17,13,.78) 100%); }
+    .hero-lux::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,17,13,.55) 0%, transparent 55%); pointer-events: none; }
+    @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+    .hero-lux .hero-inner { position: relative; z-index: 2; }
+    .hero-eyebrow { letter-spacing: .42em; text-indent: .42em; }
+    .hero-title { font-size: clamp(2.5rem, 7vw, 4.4rem); line-height: 1.12; letter-spacing: .06em; text-shadow: 0 2px 30px rgba(0,0,0,.45); }
+    .hero-rule { width: 64px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .hero-stat + .hero-stat { border-left: 1px solid rgba(250,247,241,.28); }
+    .hero-scroll { animation: heroBob 2.4s ease-in-out infinite; }
+    @keyframes heroBob { 0%,100% { transform: translateY(0); opacity: .85; } 50% { transform: translateY(5px); opacity: 1; } }
+    /* 編輯級區段：細金線、眉標、圖說 */
+    .ed-eyebrow { letter-spacing: .34em; text-indent: .34em; }
+    .ed-frame { position: relative; overflow: hidden; background: #2A211A; }
+    .ed-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(.22,.61,.36,1), filter 1.1s ease; }
+    .ed-frame:hover img { transform: scale(1.045); }
+    .ed-frame::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(250,247,241,.14); pointer-events: none; }
+    .ed-cap { letter-spacing: .18em; }
+    .ed-band { position: relative; overflow: hidden; background: #221C17; }
+    .ed-band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+    .ed-band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,17,13,.82) 0%, rgba(23,17,13,.45) 55%, rgba(23,17,13,.25) 100%); }
+    .ed-band .ed-band-inner { position: relative; z-index: 2; }
+    /* 區段標題字階微調：更像雜誌內頁 */
+    #kitchenSpacePanel h2, #employeeBenefitsPanel h2 { font-size: 1.3rem; }
+    /* 深色頁尾：細金線 + 圖片出處 */
+    .footer-lux { background: linear-gradient(180deg, #241C15 0%, #17110D 100%); border-top: 1px solid rgba(200,162,94,.4); }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-lux > img, .hero-scroll { animation: none !important; }
+      .ed-frame img { transition: none; }
+      .ed-frame:hover img { transform: none; }
+    }
+    @media (max-width: 640px) {
+      .hero-title { letter-spacing: .04em; }
+      .hero-stat + .hero-stat { border-left: none; }
+    }
   </style>
 </head>
 <body class="font-sans min-h-screen flex flex-col selection:bg-brassLight selection:text-walnut">
@@ -141,7 +266,7 @@
   </svg>
 
   <!-- 頂部蔦屋茶屋書腰橫幅 -->
-  <div class="bg-walnut text-washi text-xs tracking-widest py-2 px-4 border-b border-brass/40">
+  <div class="bg-walnut text-washi text-xs tracking-[0.18em] py-2.5 px-4 border-b border-brass/50">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="inline-block w-2 h-2 rounded-full bg-brass"></span>
@@ -160,11 +285,11 @@
   </div>
 
   <!-- 主導覽列與品牌識別 -->
-  <header class="sm:sticky sm:top-0 z-30 bg-washi/95 backdrop-blur-md border-b border-walnut/10 shadow-sm">
+  <header class="sm:sticky sm:top-0 z-30 bg-washi/92 backdrop-blur-md border-b border-walnut/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <!-- 品牌雙識別 Logo -->
       <div class="flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-xl bg-walnut text-washi flex items-center justify-center shadow-md border border-brass/50 shrink-0">
+        <div class="w-12 h-12 rounded-2xl bg-walnut text-washi flex items-center justify-center shadow-lg ring-1 ring-brass/60 ring-offset-2 ring-offset-washi shrink-0">
           <!-- 蔦屋 T 字書脊格柵 × 茶屋印章 SVG -->
           <svg viewBox="0 0 44 44" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Brand Logo">
             <rect x="4" y="5" width="36" height="5" rx="1.2" fill="#C94E05" />
@@ -177,8 +302,8 @@
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wider text-walnut">WIRED CHAYA 茶屋</h1>
-            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-matchaLight text-matcha border border-matcha/20">內場新人手冊</span>
+            <h1 class="font-serif text-xl sm:text-2xl font-black tracking-[0.08em] text-walnut leading-none">WIRED CHAYA 茶屋</h1>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-matchaLight text-matcha border border-matcha/25 shadow-sm">內場新人手冊</span>
           </div>
           <p class="text-[11px] sm:text-xs leading-snug text-walnutLight tracking-wide mt-0.5">TSUTAYA BOOKSTORE 蔦屋書店和風美學・標準作業與客製紅線</p>
         </div>
@@ -211,11 +336,32 @@
     </div>
   </header>
 
+  <!-- 高端版 Hero：京都八坂塔黃昏（Unsplash 外部影像，載入失敗時保留深胡桃木漸層） -->
+  <section class="hero-lux" aria-label="WIRED CHAYA 茶屋">
+    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&amp;fit=crop&amp;w=2400&amp;q=80" alt="京都八坂塔黃昏街景，兩位身著和服的行人走在木造町屋之間" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+    <div class="hero-inner max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-14 sm:pt-24 sm:pb-20 text-washi">
+      <p class="hero-eyebrow font-serif text-[11px] sm:text-xs text-washi/85">TSUTAYA BOOKSTORE &nbsp;×&nbsp; WIRED CHAYA</p>
+      <h2 class="hero-title font-serif font-black mt-5">WIRED CHAYA<br />茶屋</h2>
+      <div class="hero-rule mt-6"></div>
+      <p class="font-serif text-lg sm:text-2xl tracking-[0.14em] mt-6 text-washi/95">內場新人訓練手冊</p>
+      <p class="text-sm sm:text-base leading-relaxed text-washi/75 mt-3 max-w-xl">和風美學・標準作業與客製紅線。41 道餐點的出餐標準、站區分工與冰箱配置，全部收在這一冊。</p>
+      <div class="flex flex-wrap gap-x-8 gap-y-3 mt-9 text-center">
+        <div class="hero-stat pr-0 sm:pr-8"><p class="font-serif text-2xl sm:text-3xl font-bold leading-none">41</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">道餐點</p></div>
+        <div class="hero-stat px-0 sm:px-8"><p class="font-serif text-2xl sm:text-3xl font-bold leading-none">5</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">大站區</p></div>
+        <div class="hero-stat px-0 sm:px-8"><p class="font-serif text-2xl sm:text-3xl font-bold leading-none">8</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">台冰箱</p></div>
+        <div class="hero-stat pl-0 sm:pl-8"><p class="font-serif text-2xl sm:text-3xl font-bold leading-none">6</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">項福利</p></div>
+      </div>
+      <a href="#kitchenSpacePanel" class="hero-scroll inline-flex items-center gap-2 mt-10 text-[11px] tracking-[0.3em] text-washi/80 hover:text-washi transition">向下捲動開始
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+      </a>
+    </div>
+  </section>
+
   <!-- 主要內容區 -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-7 sm:space-y-8">
 
     <!-- 區塊一：廚房五大站區 & 八台冰箱配置（可折疊面板） -->
-    <section id="kitchenSpacePanel" class="bg-white/85 backdrop-blur-sm rounded-2xl border border-walnut/12 shadow-sm overflow-hidden">
+    <section id="kitchenSpacePanel" class="bg-white/90 backdrop-blur-sm rounded-[1.75rem] border border-walnut/10 ring-1 ring-walnut/5 shadow-sm overflow-hidden">
       <div class="p-4 sm:p-5 border-b border-walnut/10 bg-gradient-to-r from-washiDark/70 to-white flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="font-serif text-base sm:text-lg font-bold text-walnut flex items-center gap-2">
@@ -267,8 +413,42 @@
       </div>
     </section>
 
+
+    <!-- 高端版：空間氛圍編輯區（外部影像，僅作氛圍點綴；餐點實拍圖不受影響） -->
+    <section class="space-y-4" aria-label="空間氛圍">
+      <div class="flex items-end justify-between gap-4 px-1">
+        <div>
+          <p class="ed-eyebrow text-[11px] font-medium text-brass">SPACE &amp; ATMOSPHERE</p>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-walnut mt-2">書香與茶香之間</h2>
+        </div>
+        <p class="hidden sm:block text-xs text-walnutLight max-w-xs leading-relaxed text-right">蔦屋書店的木質書架、榻榻米庭院與一盞熱茶，就是茶屋的日常風景。</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <figure class="ed-frame rounded-[1.75rem] shadow-[0_30px_80px_-30px_rgba(23,17,13,0.55)] aspect-[4/5] md:aspect-auto md:min-h-[540px]">
+          <img src="https://modernandmellow.com/img/image17_den-ideas-for-home_set-up-a-zen-space.jpg" alt="榻榻米和室望向庭院，松樹、苔蘚與白石，低木桌上放著茶具" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+          <figcaption class="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-black/60 to-transparent text-washi"><span class="ed-cap text-[10px] tracking-widest text-washi/80">ZEN GARDEN</span><p class="font-serif text-base font-bold mt-1">庭院即是風景</p></figcaption>
+        </figure>
+        <div class="grid grid-rows-[1fr_auto] gap-4 sm:gap-5">
+          <figure class="ed-frame rounded-[1.75rem] shadow-sm aspect-[16/10]">
+            <img src="https://cdn.quehoteles.com/hotel-Hotel-Lamp-Light-Books-Sapporo-F437401_6b6c9811423.jpg" alt="木質書店咖啡空間，長桌、吊燈與滿牆書架" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+            <figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/60 to-transparent text-washi"><span class="ed-cap text-[10px] tracking-widest text-washi/80">BOOK &amp; CAFE</span><p class="font-serif text-sm font-bold mt-0.5">書架旁的咖啡香</p></figcaption>
+          </figure>
+          <div class="grid grid-cols-2 gap-4 sm:gap-5">
+            <figure class="ed-frame rounded-[1.75rem] shadow-sm aspect-square">
+              <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="白色陶瓷茶壺與粗陶茶杯放在木托盤上" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+              <figcaption class="absolute bottom-0 inset-x-0 p-3.5 bg-gradient-to-t from-black/60 to-transparent text-washi"><p class="font-serif text-xs font-bold">一壺熱茶</p></figcaption>
+            </figure>
+            <figure class="ed-frame rounded-[1.75rem] shadow-sm aspect-square">
+              <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="抹茶拿鐵拉花，木桌上的白色瓷杯" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="object-position: 72% center;" onerror="this.style.display='none'" />
+              <figcaption class="absolute bottom-0 inset-x-0 p-3.5 bg-gradient-to-t from-black/60 to-transparent text-washi"><p class="font-serif text-xs font-bold">抹茶拉花</p></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 區塊：員工福利專區（可折疊面板） -->
-    <section id="employeeBenefitsPanel" class="bg-white/90 backdrop-blur-sm rounded-2xl border border-brass/30 shadow-sm overflow-hidden">
+    <section id="employeeBenefitsPanel" class="bg-white/95 backdrop-blur-sm rounded-[1.75rem] border border-brass/25 ring-1 ring-brass/10 shadow-sm overflow-hidden">
       <div class="p-4 sm:p-5 border-b border-brass/20 bg-gradient-to-r from-brassLight/85 via-washi to-matchaLight/50 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="font-serif text-base sm:text-lg font-bold text-walnut flex items-center gap-2">
@@ -351,13 +531,25 @@
       </div>
     </section>
 
+
+    <!-- 高端版：一期一會影像帶（抹茶茶碗靜物，外部影像；寬幅裁切，載入失敗時保留深色底） -->
+    <section class="ed-band rounded-[1.75rem] shadow-[0_30px_80px_-30px_rgba(23,17,13,0.55)]" aria-label="一期一會">
+      <img src="https://humanfoodatlas.com/image/11-162.jpg" alt="黑色茶碗盛著起泡的抹茶，旁邊是竹茶筅、抹茶粉與鐵壺" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+      <div class="ed-band-inner px-6 sm:px-10 py-12 sm:py-16 text-washi max-w-2xl">
+        <p class="ed-eyebrow text-[11px] font-medium text-washi/75">ICHI-GO ICHI-E</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black tracking-[0.12em] mt-4">一期一會</h2>
+        <div class="hero-rule mt-5"></div>
+        <p class="text-sm sm:text-base leading-relaxed text-washi/85 mt-5">每一道出餐，都是一次相遇。照著 SOP，把溫度、份量與擺盤做到每一次都一樣，就是茶屋對客人的承諾。</p>
+      </div>
+    </section>
+
     <!-- 區塊二：搜尋列、分類書籤與紅線快篩 -->
-    <section class="bg-white/90 rounded-2xl border border-walnut/12 shadow-sm p-4 sm:p-5 space-y-4">
+    <section class="bg-white/95 rounded-[1.75rem] border border-walnut/10 ring-1 ring-walnut/5 shadow-sm p-4 sm:p-6 space-y-4">
       <!-- 搜尋與站區下拉 -->
       <div class="flex flex-col md:flex-row gap-3">
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-walnutLight absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-          <input id="searchInput" type="text" placeholder="搜尋餐點名稱、食材（如：酪梨、明太子、鮭魚、鹽昆布）、作法或客製規則..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-washi border border-walnut/15 text-sm text-walnut placeholder:text-walnutLight/60 focus:outline-none focus:ring-2 focus:ring-brass/50 focus:border-brass transition" />
+          <input id="searchInput" type="text" placeholder="搜尋餐點名稱、食材（如：酪梨、明太子、鮭魚、鹽昆布）、作法或客製規則..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-washi border border-walnut/15 text-sm text-walnut placeholder:text-walnutLight/60 focus:outline-none focus:ring-2 focus:ring-brass/40 focus:border-brass transition shadow-sm" />
         </div>
         <div class="flex items-center gap-2">
           <select id="stationSelect" class="flex-1 md:w-44 px-3.5 py-2.5 rounded-xl bg-washi border border-walnut/15 text-sm text-walnut focus:outline-none focus:ring-2 focus:ring-brass/50">
@@ -409,7 +601,7 @@
     </section>
 
     <!-- 空狀態提示 -->
-    <div id="emptyState" class="hidden bg-white/80 rounded-2xl border border-dashed border-walnut/25 p-10 text-center space-y-3">
+    <div id="emptyState" class="hidden bg-white/85 rounded-[1.75rem] border border-dashed border-walnut/25 p-10 text-center space-y-3">
       <div class="flex justify-center text-brass"><svg class="ico" style="width:2.2rem;height:2.2rem" aria-hidden="true"><use href="#i-cup"/></svg></div>
       <h3 class="font-serif text-base font-bold text-walnut">找不到符合條件的餐點</h3>
       <p class="text-xs text-walnutLight">請嘗試清除搜尋關鍵字或切換其他站區與紅線條件。</p>
@@ -417,7 +609,7 @@
     </div>
 
     <!-- 鍋物與兒童餐共通規則備忘卡 -->
-    <section class="bg-washiDark/70 rounded-2xl border border-walnut/12 p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <section class="bg-washiDark/60 rounded-[1.75rem] border border-walnut/10 p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="bg-white/80 rounded-xl p-4 border border-walnut/10">
         <h3 class="font-serif font-bold text-sm text-walnut flex items-center gap-2 mb-2">
           <span class="px-2 py-0.5 rounded bg-terracottaLight text-terracotta text-xs">共通規則</span>
@@ -442,16 +634,19 @@
   </main>
 
   <!-- 頁尾 -->
-  <footer class="mt-8 border-t border-walnut/10 bg-washiDark/60 py-5 px-4 text-center text-xs text-walnutLight">
-    <p class="font-serif tracking-wider text-walnut">WIRED CHAYA 茶屋 × TSUTAYA BOOKSTORE 蔦屋書店｜內場新人訓練手冊</p>
-    <p class="mt-1 opacity-80">所有編輯之 SOP 步驟與冰箱存放筆記，可透過右上角「匯出備份」保存為 JSON 檔案，方便交接與跨裝置還原。</p>
+  <footer class="footer-lux mt-10 sm:mt-14 py-10 px-4 text-center text-xs text-washi/70">
+    <p class="font-serif text-sm tracking-[0.2em] text-washi">WIRED CHAYA 茶屋 × TSUTAYA BOOKSTORE 蔦屋書店</p>
+    <p class="mt-1.5 tracking-widest text-washi/50">內場新人訓練手冊</p>
+    <div class="w-10 h-px bg-[#C8A25E]/60 mx-auto my-5"></div>
+    <p class="opacity-80">所有編輯之 SOP 步驟與冰箱存放筆記，可透過右上角「匯出備份」保存為 JSON 檔案，方便交接與跨裝置還原。</p>
+    <p class="mt-4 text-[11px] leading-relaxed text-washi/45 max-w-2xl mx-auto">氛圍影像：京都八坂塔、茶壺、抹茶拿鐵 — Unsplash（免費授權）・抹茶茶碗 — Human Food Atlas・書店空間 — Lamp Light Books Sapporo・禪庭 — Modern and Mellow。餐點實拍圖仍為店內原圖。</p>
   </footer>
 
   <!-- =========================================================
        書籍跨頁式餐點詳情彈窗（Dish Detail Book-Spread Modal）
        ========================================================= -->
   <div id="dishModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-walnut/60 backdrop-blur-sm">
-    <div class="relative w-full max-w-4xl max-h-[92vh] bg-washi rounded-2xl shadow-2xl border border-brass/40 overflow-hidden flex flex-col">
+    <div class="relative w-full max-w-4xl max-h-[92vh] bg-washi rounded-[1.6rem] shadow-2xl border border-brass/30 ring-1 ring-walnut/10 overflow-hidden flex flex-col">
       <!-- 彈窗頂部列 -->
       <div class="flex items-center justify-between px-4 sm:px-6 py-3 bg-walnut text-washi border-b border-brass/30 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -476,7 +671,7 @@
         <!-- 左頁：視覺圖片、站區與紅線警語 -->
         <div class="p-5 sm:p-6 space-y-4 border-b md:border-b-0 md:border-r border-walnut/10">
           <!-- 圖片預覽框 -->
-          <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-washiDark border border-walnut/15 shadow-inner flex items-center justify-center">
+          <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-washiDark border border-walnut/10 shadow-inner flex items-center justify-center">
             <img id="modalCustomImg" src="" alt="餐點實拍圖" class="hidden w-full h-full object-cover" />
             <div id="modalArtContainer" class="w-full h-full"></div>
             <span id="modalStationTag" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-semibold bg-walnut/85 text-washi backdrop-blur-sm shadow">站區</span>
@@ -549,7 +744,7 @@
        冰箱存放編輯彈窗（Fridge Editor Modal）
        ========================================================= -->
   <div id="fridgeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-walnut/60 backdrop-blur-sm">
-    <div class="w-full max-w-md bg-washi rounded-2xl shadow-2xl border border-brass/40 overflow-hidden">
+    <div class="w-full max-w-md bg-washi rounded-[1.6rem] shadow-2xl border border-brass/30 ring-1 ring-walnut/10 overflow-hidden">
       <div id="fridgeModalHeader" class="px-5 py-3.5 bg-celadon text-white flex items-center justify-between">
         <div>
           <h3 id="fridgeModalTitle" class="font-serif font-bold text-base">編輯冰箱配置</h3>
@@ -1178,7 +1373,7 @@
           const count = MENU_ITEMS.filter((i) => i.station === st.id).length;
           const isActive = currentStation === st.id;
           return `
-            <button type="button" data-station="${st.id}" class="station-card text-left p-3 rounded-xl border transition ${st.color} ${isActive ? 'ring-2 ring-walnut shadow-md scale-[1.01]' : 'hover:shadow-sm opacity-90 hover:opacity-100'}">
+            <button type="button" data-station="${st.id}" class="station-card text-left p-3.5 rounded-2xl border transition ${st.color} ${isActive ? 'ring-2 ring-walnut shadow-md scale-[1.01]' : 'hover:shadow-sm opacity-90 hover:opacity-100'}">
               <div class="flex items-center justify-between gap-1">
                 <span class="font-serif font-bold text-[13px] sm:text-sm flex items-center gap-1 sm:gap-1.5 min-w-0 whitespace-nowrap">${ico(st.icon, st.accent)}${st.name}</span>
                 <span class="text-[10px] sm:text-[11px] px-1 sm:px-1.5 py-0.5 rounded-md bg-white/70 font-medium whitespace-nowrap shrink-0">${count} 道</span>
@@ -1210,7 +1405,7 @@
           const badgeClass = isLeft ? 'bg-celadon text-white' : 'bg-indigoFrost text-white';
           const borderClass = isLeft ? 'border-celadon/25 hover:border-celadon' : 'border-indigoFrost/25 hover:border-indigoFrost';
           return `
-            <button type="button" data-fridge="${f.id}" class="fridge-btn text-left bg-white/90 rounded-lg p-2.5 border ${borderClass} transition hover:shadow-sm flex flex-col justify-between min-h-[78px]">
+            <button type="button" data-fridge="${f.id}" class="fridge-btn text-left bg-white/95 rounded-xl p-3 border ${borderClass} transition hover:shadow-sm flex flex-col justify-between min-h-[84px]">
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[11px] font-bold px-1.5 py-0.5 rounded ${badgeClass}">${f.label}</span>
                 <span class="text-[10px] text-walnutLight">編輯</span>
@@ -1248,9 +1443,9 @@
             : MENU_ITEMS.filter((i) => i.category === cat.id).length;
           const active = currentCategory === cat.id;
           return `
-            <button type="button" data-cat="${cat.id}" class="cat-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium transition border ${
+            <button type="button" data-cat="${cat.id}" class="cat-tab shrink-0 px-4 py-2.5 rounded-full text-xs font-medium transition border ${
               active
-                ? 'bg-walnut text-washi border-walnut shadow-sm'
+                ? 'bg-walnut text-washi border-walnut shadow-md'
                 : 'bg-washi text-walnutLight border-walnut/15 hover:bg-brassLight hover:text-walnut'
             }">
               ${cat.id !== 'ALL' ? `<span class="inline-block w-1.5 h-1.5 rounded-full mr-1.5 align-middle ${CAT_BAR[cat.id]}"></span>` : ''}${cat.label} <span class="ml-1 opacity-75">(${count})</span>
@@ -1312,13 +1507,13 @@
           const previewIngredients = item.ingredients.slice(0, 4).join('、') + (item.ingredients.length > 4 ? '…' : '');
 
           return `
-            <article data-id="${item.id}" class="book-card dish-card cursor-pointer bg-white rounded-2xl border border-walnut/12 overflow-hidden flex flex-col shadow-sm">
+            <article data-id="${item.id}" class="book-card dish-card group cursor-pointer bg-white rounded-[1.4rem] border border-walnut/10 overflow-hidden flex flex-col">
               <div class="h-1 ${CAT_BAR[item.category] || 'bg-brass'}"></div>
               <!-- 視覺封面 -->
-              <div class="relative aspect-[16/10] w-full bg-washiDark overflow-hidden">
+              <div class="relative aspect-[4/3] w-full bg-washiDark overflow-hidden">
                 ${
                   imgUrl
-                    ? `<img src="${imgUrl}" data-try-index="0" alt="${escapeHtml(item.name)}" loading="lazy" onerror="window.handleCardImgError(this, '${item.id}')" class="w-full h-full object-cover" />`
+                    ? `<img src="${imgUrl}" data-try-index="0" alt="${escapeHtml(item.name)}" loading="lazy" onerror="window.handleCardImgError(this, '${item.id}')" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />`
                     : generateDishArtSVG(item)
                 }
                 <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-walnut/80 text-washi backdrop-blur-sm">
@@ -1328,10 +1523,10 @@
               </div>
 
               <!-- 卡片內容 -->
-              <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
                 <div>
-                  <div class="text-[11px] text-brass font-medium mb-0.5">${item.category}</div>
-                  <h3 class="font-serif text-base font-bold text-walnut leading-snug">${escapeHtml(item.name)}</h3>
+                  <div class="text-[11px] text-brass font-semibold tracking-wider mb-1">${item.category}</div>
+                  <h3 class="font-serif text-[1.05rem] font-bold text-walnut leading-snug">${escapeHtml(item.name)}</h3>
                   <p class="text-xs text-walnutLight mt-1.5 line-clamp-2 leading-relaxed">${escapeHtml(previewIngredients)}</p>
                 </div>
 
