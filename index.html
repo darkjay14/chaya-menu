@@ -213,14 +213,6 @@
     @keyframes heroBob { 0%,100% { transform: translateY(0); opacity: .85; } 50% { transform: translateY(5px); opacity: 1; } }
     /* 編輯級區段：細金線、眉標（純 CSS，不用照片） */
     .ed-eyebrow { letter-spacing: .34em; text-indent: .34em; }
-    /* 氛圍區：和紙底 + 細線分隔的大字排版，不放照片拼貼 */
-    .atmos-panel { background: rgba(255,255,255,.82); }
-    .atmos-item { position: relative; }
-    .atmos-item::before { content: ""; display: block; width: 40px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); margin-bottom: 1rem; }
-    .atmos-num { font-family: "Noto Serif TC", Georgia, serif; font-weight: 900; color: rgba(200,162,94,.9); letter-spacing: .08em; }
-    @media (min-width: 768px) {
-      .atmos-item + .atmos-item { border-left: 1px solid rgba(34,28,23,.1); }
-    }
     /* 一期一會帶：深胡桃木漸層 + 極淡麻葉紋 + 金色底線，不放照片 */
     .ed-band { position: relative; overflow: hidden; background: linear-gradient(120deg, #221C17 0%, #33291F 58%, #1A1512 100%); }
     .ed-band::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FAF7F1' stroke-opacity='0.05' stroke-width='0.8'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Cpath d='M30 0V60M0 30H60M15 15L45 45M45 15L15 45'/%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; }
@@ -414,36 +406,6 @@
       </div>
     </section>
 
-
-    <!-- 空間氛圍：和紙底 + 細線分隔的大字排版，不放照片 -->
-    <section class="space-y-4" aria-label="空間氛圍">
-      <div class="flex items-end justify-between gap-4 px-1">
-        <div>
-          <p class="ed-eyebrow text-[11px] font-medium text-brass">SPACE &amp; ATMOSPHERE</p>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold text-walnut mt-2">書香與茶香之間</h2>
-        </div>
-        <p class="hidden sm:block text-xs text-walnutLight max-w-xs leading-relaxed text-right">蔦屋書店的木質書架、榻榻米庭院與一盞熱茶，就是茶屋的日常風景。</p>
-      </div>
-      <div class="atmos-panel rounded-[1.75rem] border border-walnut/10 ring-1 ring-walnut/5 shadow-sm overflow-hidden">
-        <div class="grid grid-cols-1 md:grid-cols-3">
-          <div class="atmos-item p-6 sm:p-8">
-            <p class="atmos-num text-sm">01</p>
-            <h3 class="font-serif text-lg font-bold text-walnut mt-3 flex items-center gap-2"><span class="ico-tile text-matcha"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>書架</h3>
-            <p class="text-sm text-walnutLight leading-relaxed mt-2">木質書架與長桌，翻書聲是茶屋的背景音。</p>
-          </div>
-          <div class="atmos-item p-6 sm:p-8 border-t border-walnut/10 md:border-t-0">
-            <p class="atmos-num text-sm">02</p>
-            <h3 class="font-serif text-lg font-bold text-walnut mt-3 flex items-center gap-2"><span class="ico-tile text-matcha"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg></span>庭院</h3>
-            <p class="text-sm text-walnutLight leading-relaxed mt-2">榻榻米、苔蘚與白石，望出去就是一座安靜的庭院。</p>
-          </div>
-          <div class="atmos-item p-6 sm:p-8 border-t border-walnut/10 md:border-t-0">
-            <p class="atmos-num text-sm">03</p>
-            <h3 class="font-serif text-lg font-bold text-walnut mt-3 flex items-center gap-2"><span class="ico-tile text-matcha"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span>熱茶</h3>
-            <p class="text-sm text-walnutLight leading-relaxed mt-2">一壺熱茶、一個茶碗，出餐前先讓自己靜下來。</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- 區塊：員工福利專區（可折疊面板） -->
     <section id="employeeBenefitsPanel" class="bg-white/95 backdrop-blur-sm rounded-[1.75rem] border border-brass/25 ring-1 ring-brass/10 shadow-sm overflow-hidden">
