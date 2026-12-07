@@ -172,11 +172,11 @@
     .fridge-btn { border-radius: .9rem; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
     .fridge-btn:hover { transform: translateY(-2px); box-shadow: var(--card-shadow); }
     /* 彈窗：更圓潤、標頭漸層、圖片圓角 */
-    #dishModal > div, #fridgeModal > div { border-radius: 1.6rem; }
+    #dishModal > div { border-radius: 1.6rem; }
     #dishModal .bg-walnut { background: linear-gradient(120deg, #221C17 0%, #33291F 68%, #3A2E22 100%); }
     /* 輸入框與按鈕：更柔的 focus 環 */
-    #searchInput, #stationSelect, #modalSopInput, #fridgeNoteInput { box-shadow: 0 1px 2px rgba(34,28,23,.04); }
-    #searchInput:focus, #stationSelect:focus, #modalSopInput:focus, #fridgeNoteInput:focus {
+    #searchInput, #stationSelect { box-shadow: 0 1px 2px rgba(34,28,23,.04); }
+    #searchInput:focus, #stationSelect:focus {
       box-shadow: 0 0 0 3px rgba(184,78,11,.16); border-color: rgba(184,78,11,.55);
     }
     button, a { -webkit-tap-highlight-color: transparent; }
@@ -192,7 +192,7 @@
       .station-card:hover, .quick-chip:hover { transform: none; }
     }
 
-    /* ===== 高端版 v3：編輯級排版（僅視覺，不動功能與資料；首圖保留京都一張外部影像，其餘皆為純 CSS 背景） ===== */
+    /* ===== 高端版：編輯級排版（僅視覺，不動功能與資料） ===== */
     :root {
       --gold: #C8A25E; --gold-soft: rgba(200,162,94,.55);
       --ink-deep: #17110D; --hero-shadow: 0 30px 80px -30px rgba(23,17,13,.55);
@@ -305,7 +305,7 @@
       </div>
 
       <!-- 右側工具按鈕 -->
-      <div class="grid grid-cols-5 sm:flex sm:flex-wrap items-stretch sm:items-center gap-1.5 sm:gap-2">
+      <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-stretch sm:items-center gap-1.5 sm:gap-2">
         <a href="https://www.tsutaya.com.tw/wired/images/menu/2607_WiredChaya.pdf" target="_blank" rel="noopener noreferrer" class="px-1 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-medium bg-matchaLight hover:bg-matcha hover:text-washi text-matcha border border-matcha/30 transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 leading-tight" title="開啟台灣蔦屋 WIRED CHAYA 官方菜單 PDF">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
           <span class="sm:hidden">官網菜單</span><span class="hidden sm:inline">官網菜單 PDF</span>
@@ -318,15 +318,6 @@
           <svg class="ico text-brass" style="width:1rem;height:1rem" aria-hidden="true"><use href="#i-gift"/></svg>
           <span>員工福利</span>
         </button>
-        <button id="btnExportJson" type="button" class="px-1 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-medium bg-white hover:bg-brassLight text-walnut border border-walnut/15 transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 leading-tight" title="匯出 SOP 筆記、冰箱配置與圖片備份">
-          <svg class="w-4 h-4 text-brass" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-          <span>匯出備份</span>
-        </button>
-        <label class="px-1 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-medium bg-white hover:bg-brassLight text-walnut border border-walnut/15 transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 leading-tight cursor-pointer" title="匯入先前備份的 JSON 檔案">
-          <svg class="w-4 h-4 text-matcha" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
-          <span>還原備份</span>
-          <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
-        </label>
       </div>
     </div>
   </header>
@@ -601,7 +592,6 @@
     <p class="font-serif text-sm tracking-[0.2em] text-washi">WIRED CHAYA 茶屋 × TSUTAYA BOOKSTORE 蔦屋書店</p>
     <p class="mt-1.5 tracking-widest text-washi/50">內場新人訓練手冊</p>
     <div class="w-10 h-px bg-[#C8A25E]/60 mx-auto my-5"></div>
-    <p class="opacity-80">所有編輯之 SOP 步驟與冰箱存放筆記，可透過右上角「匯出備份」保存為 JSON 檔案，方便交接與跨裝置還原。</p>
     <p class="mt-4 text-[11px] leading-relaxed text-washi/45 max-w-2xl mx-auto">首圖：蔦屋書店 × WIRED CHAYA 店面實拍。餐點實拍圖仍為店內原圖。</p>
     <p class="mt-2 text-[11px] leading-relaxed text-washi/45 max-w-2xl mx-auto">餐點售價依官方菜單，另加 10% 服務費。</p>
   </footer>
@@ -637,23 +627,9 @@
         <div class="p-5 sm:p-6 space-y-4 border-b md:border-b-0 md:border-r border-walnut/10">
           <!-- 圖片預覽框 -->
           <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-washiDark border border-walnut/10 shadow-inner flex items-center justify-center">
-            <img id="modalCustomImg" src="" alt="餐點實拍圖" class="hidden w-full h-full object-cover" />
+            <img id="modalDishImg" src="" alt="餐點實拍圖" class="hidden w-full h-full object-cover" />
             <div id="modalArtContainer" class="w-full h-full"></div>
             <span id="modalStationTag" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-semibold bg-walnut/85 text-washi backdrop-blur-sm shadow">站區</span>
-          </div>
-
-          <!-- 上傳實拍照片工具列 -->
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-white/80 rounded-xl p-3 border border-walnut/10">
-            <div class="text-xs text-walnutLight">
-              <span class="font-medium text-walnut">餐點實拍圖：</span>支援單張更換出餐實拍照
-            </div>
-            <div class="flex items-center gap-2">
-              <label class="px-3 py-1.5 rounded-lg bg-matcha text-washi text-xs font-medium hover:bg-matcha/90 transition cursor-pointer">
-                更換此圖
-                <input id="inputDishPhoto" type="file" accept="image/*" class="hidden" />
-              </label>
-              <button id="btnRemovePhoto" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-washiDark text-walnutLight hover:text-terracotta text-xs font-medium transition">恢復原圖</button>
-            </div>
           </div>
 
           <!-- 客製化紅線與注意事項 -->
@@ -671,7 +647,7 @@
           </div>
         </div>
 
-        <!-- 右頁：標準食材、組裝順序與 SOP 編輯 -->
+        <!-- 右頁：標準食材、組裝順序與 SOP -->
         <div class="p-5 sm:p-6 space-y-5 bg-white/40">
           <!-- 由底至頂組裝順序（蒸飯類專屬） -->
           <div id="modalLayersBox" class="hidden rounded-xl bg-celadonLight/70 border border-celadon/30 p-4 space-y-2">
@@ -687,52 +663,14 @@
             <ul id="modalIngredientsList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-walnut"></ul>
           </div>
 
-          <!-- 製作方法 SOP（可編輯補填） -->
+          <!-- 製作方法 SOP -->
           <div class="space-y-2 pt-2 border-t border-walnut/10">
-            <div class="flex items-center justify-between">
-              <label for="modalSopInput" class="font-serif text-sm font-bold text-walnut inline-flex items-center gap-1.5"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg>製作方法與出餐 SOP</label>
-              <span class="text-[11px] text-walnutLight">可記錄火候、秒數、擺盤細節</span>
-            </div>
-            <textarea id="modalSopInput" rows="5" placeholder="例如：&#10;1. 備料與預熱步驟...&#10;2. 烹調時間 / 溫度標準...&#10;3. 出餐擺盤與喊單提醒..." class="w-full rounded-xl bg-white border border-walnut/20 p-3 text-xs sm:text-sm text-walnut placeholder:text-walnutLight/50 focus:outline-none focus:ring-2 focus:ring-matcha/40 focus:border-matcha leading-relaxed"></textarea>
-            <div class="flex justify-end">
-              <button id="btnSaveSop" type="button" class="px-4 py-2 rounded-xl bg-walnut hover:bg-walnutLight text-washi text-xs font-medium shadow-sm transition">
-                儲存此餐點 SOP
-              </button>
-            </div>
+            <div class="font-serif text-sm font-bold text-walnut inline-flex items-center gap-1.5"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg>製作方法與出餐 SOP</div>
+            <p id="modalSopText" class="w-full rounded-xl bg-white border border-walnut/20 p-3 text-xs sm:text-sm text-walnut leading-relaxed whitespace-pre-line"></p>
           </div>
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- =========================================================
-       冰箱存放編輯彈窗（Fridge Editor Modal）
-       ========================================================= -->
-  <div id="fridgeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-walnut/60 backdrop-blur-sm">
-    <div class="w-full max-w-md bg-washi rounded-[1.6rem] shadow-2xl border border-brass/30 ring-1 ring-walnut/10 overflow-hidden">
-      <div id="fridgeModalHeader" class="px-5 py-3.5 bg-celadon text-white flex items-center justify-between">
-        <div>
-          <h3 id="fridgeModalTitle" class="font-serif font-bold text-base">編輯冰箱配置</h3>
-          <p id="fridgeModalSub" class="text-[11px] opacity-85">記錄此台冰箱的標準存放分層與物料</p>
-        </div>
-        <button id="btnCloseFridgeModal" type="button" class="p-1 rounded-lg hover:bg-white/15" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
-      </div>
-      <div class="p-5 space-y-4">
-        <div>
-          <label for="fridgeNoteInput" class="block text-xs font-bold text-walnut mb-1.5">存放物料與分層說明</label>
-          <textarea id="fridgeNoteInput" rows="4" placeholder="例如：&#10;上層：沙拉醬料、塔塔醬、明太子美乃滋&#10;中層：已分裝生菜盒、小番茄&#10;下層：高湯備用桶" class="w-full rounded-xl bg-white border border-walnut/20 p-3 text-sm text-walnut focus:outline-none focus:ring-2 focus:ring-brass/50"></textarea>
-        </div>
-        <div class="flex justify-end gap-2">
-          <button id="btnCancelFridge" type="button" class="px-4 py-2 rounded-xl bg-washiDark text-walnut text-xs font-medium">取消</button>
-          <button id="btnSaveFridge" type="button" class="px-4 py-2 rounded-xl bg-walnut text-washi text-xs font-medium">儲存冰箱設定</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 輕量提示吐司（Toast） -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
-    <div id="toastText" class="px-4 py-2.5 rounded-xl bg-walnut text-washi text-xs font-medium shadow-lg border border-brass/40"></div>
   </div>
 
   <!-- =========================================================
@@ -834,7 +772,6 @@
       };
 
       function getDishCandidateUrls(dishId) {
-        if (customImages[dishId]) return [customImages[dishId]];
         const files = GITHUB_DISH_CANDIDATES[dishId] || [];
         const urls = [];
         GITHUB_FALLBACK_BASES.forEach((base) => {
@@ -1153,64 +1090,18 @@
         },
       ];
 
-      // 取得餐點有效 SOP（優先使用使用者儲存的內容，否則帶入預設 SOP）
+      // 取得餐點 SOP（以手冊內建預設 SOP 為準）
       function getEffectiveSop(dishId) {
-        if (Object.prototype.hasOwnProperty.call(sopNotes, dishId)) {
-          return sopNotes[dishId];
-        }
         const item = MENU_ITEMS.find((i) => i.id === dishId);
         return item && item.defaultSop ? item.defaultSop : '';
       }
 
       // 記憶體狀態
-      const STORAGE_KEY = 'wired_chaya_manual_v2';
-      let sopNotes = {};
-      let customImages = {};
       let currentCategory = 'ALL';
       let currentStation = 'ALL';
       let activeQuickChip = null;
       let currentFilteredIds = [];
       let currentModalDishId = null;
-      let currentEditingFridgeId = null;
-
-      function loadLocalState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('wired_chaya_manual_v1');
-          if (!raw) return;
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.fridges)) fridges = parsed.fridges;
-          if (parsed.sopNotes && typeof parsed.sopNotes === 'object') sopNotes = parsed.sopNotes;
-          if (parsed.customImages && typeof parsed.customImages === 'object') customImages = parsed.customImages;
-        } catch (err) {
-          // 忽略讀取錯誤
-        }
-      }
-
-      function saveLocalState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ fridges, sopNotes, customImages }));
-        } catch (err) {
-          showToast('本機空間接近上限，建議點擊右上角「匯出備份」保存資料');
-        }
-      }
-
-      // 將單張手動覆蓋圖片轉為最佳化 JPEG
-      function optimizeImageDataUrl(dataUrl, maxW = 480) {
-        return new Promise((resolve) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const scale = img.width > maxW ? maxW / img.width : 1;
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.8));
-          };
-          img.onerror = () => resolve(null);
-          img.src = dataUrl;
-        });
-      }
 
       // 圖片載入失敗時依序嘗試同目錄 ./ 與 GitHub 備援路徑，全數失敗才切換為和風器皿插圖
       window.handleCardImgError = function (imgEl, dishId) {
@@ -1311,24 +1202,6 @@
       }
 
       // ==========================================
-      // 5. 吐司提示工具
-      // ==========================================
-      let toastTimer = null;
-      function showToast(msg) {
-        const toast = document.getElementById('toast');
-        const text = document.getElementById('toastText');
-        if (!toast || !text) return;
-        text.textContent = msg;
-        toast.classList.remove('opacity-0', 'translate-y-3');
-        toast.classList.add('opacity-100', 'translate-y-0');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.add('opacity-0', 'translate-y-3');
-          toast.classList.remove('opacity-100', 'translate-y-0');
-        }, 3000);
-      }
-
-      // ==========================================
       // 6. 渲染五大站區與八台冰箱
       // ==========================================
       function renderStations() {
@@ -1370,22 +1243,17 @@
           const badgeClass = isLeft ? 'bg-celadon text-white' : 'bg-indigoFrost text-white';
           const borderClass = isLeft ? 'border-celadon/25 hover:border-celadon' : 'border-indigoFrost/25 hover:border-indigoFrost';
           return `
-            <button type="button" data-fridge="${f.id}" class="fridge-btn text-left bg-white/95 rounded-xl p-3 border ${borderClass} transition hover:shadow-sm flex flex-col justify-between min-h-[84px]">
+            <div class="text-left bg-white/95 rounded-xl p-3 border ${borderClass} flex flex-col justify-between min-h-[84px]">
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[11px] font-bold px-1.5 py-0.5 rounded ${badgeClass}">${f.label}</span>
-                <span class="text-[10px] text-walnutLight">編輯</span>
               </div>
               <p class="text-[11px] text-walnutLight leading-snug line-clamp-2">${escapeHtml(f.note)}</p>
-            </button>
+            </div>
           `;
         };
 
         leftGrid.innerHTML = fridges.filter((f) => f.side === 'left').map(buildCard).join('');
         rightGrid.innerHTML = fridges.filter((f) => f.side === 'right').map(buildCard).join('');
-
-        document.querySelectorAll('.fridge-btn').forEach((btn) => {
-          btn.addEventListener('click', () => openFridgeModal(btn.dataset.fridge));
-        });
       }
 
       function escapeHtml(str) {
@@ -1526,9 +1394,8 @@
         document.getElementById('modalStationTag').textContent = `負責站區：${item.station}`;
 
         // 圖片或插圖
-        const imgEl = document.getElementById('modalCustomImg');
+        const imgEl = document.getElementById('modalDishImg');
         const artEl = document.getElementById('modalArtContainer');
-        const removeBtn = document.getElementById('btnRemovePhoto');
         const candidateUrls = getDishCandidateUrls(dishId);
 
         if (candidateUrls.length > 0) {
@@ -1546,17 +1413,11 @@
           imgEl.src = candidateUrls[0];
           imgEl.classList.remove('hidden');
           artEl.classList.add('hidden');
-          if (customImages[dishId]) {
-            removeBtn.classList.remove('hidden');
-          } else {
-            removeBtn.classList.add('hidden');
-          }
         } else {
           imgEl.src = '';
           imgEl.classList.add('hidden');
           artEl.innerHTML = generateDishArtSVG(item);
           artEl.classList.remove('hidden');
-          removeBtn.classList.add('hidden');
         }
 
         // 紅線警語
@@ -1597,8 +1458,8 @@
           </li>
         `).join('');
 
-        // SOP 筆記
-        document.getElementById('modalSopInput').value = getEffectiveSop(dishId);
+        // SOP
+        document.getElementById('modalSopText').textContent = getEffectiveSop(dishId);
 
         const modal = document.getElementById('dishModal');
         modal.classList.remove('hidden');
@@ -1623,35 +1484,7 @@
       }
 
       // ==========================================
-      // 9. 冰箱編輯彈窗邏輯
-      // ==========================================
-      function openFridgeModal(fridgeId) {
-        const f = fridges.find((item) => item.id === fridgeId);
-        if (!f) return;
-        currentEditingFridgeId = fridgeId;
-
-        const header = document.getElementById('fridgeModalHeader');
-        header.className = `px-5 py-3.5 text-white flex items-center justify-between ${f.side === 'left' ? 'bg-celadon' : 'bg-indigoFrost'}`;
-        document.getElementById('fridgeModalTitle').textContent = `編輯 ${f.label}`;
-        document.getElementById('fridgeModalSub').textContent = f.side === 'left'
-          ? '左側冷藏區（0°C ~ 4°C）— 填寫此台冰箱存放的食材與醬料'
-          : '右側冷凍區（-18°C 以下）— 填寫此台冰箱存放的冷凍半成品與肉類';
-        document.getElementById('fridgeNoteInput').value = f.note;
-
-        const modal = document.getElementById('fridgeModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-
-      function closeFridgeModal() {
-        const modal = document.getElementById('fridgeModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        currentEditingFridgeId = null;
-      }
-
-      // ==========================================
-      // 10. 重設篩選與 JSON 備份匯出/匯入
+      // 10. 重設篩選
       // ==========================================
       function resetAllFilters() {
         currentCategory = 'ALL';
@@ -1673,40 +1506,10 @@
         renderMenuGrid();
       }
 
-      function exportBackupJson() {
-        try {
-          const mergedSop = {};
-          MENU_ITEMS.forEach((item) => {
-            const val = getEffectiveSop(item.id);
-            if (val) mergedSop[item.id] = val;
-          });
-          const payload = {
-            version: '2.4',
-            exportedAt: new Date().toISOString(),
-            fridges,
-            sopNotes: mergedSop,
-            customImages,
-          };
-          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `chaya_manual_backup_${new Date().toISOString().slice(0, 10)}.json`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast('已匯出 SOP、冰箱配置與餐點圖片備份檔');
-        } catch (err) {
-          showToast('匯出失敗，請稍後再試');
-        }
-      }
-
       // ==========================================
       // 11. 事件綁定與初始化
       // ==========================================
       document.addEventListener('DOMContentLoaded', () => {
-        loadLocalState();
         renderStations();
         renderFridges();
         renderCategoryTabs();
@@ -1771,94 +1574,12 @@
           if (e.target.id === 'dishModal') closeDishModal();
         });
 
-        // 儲存 SOP 筆記
-        document.getElementById('btnSaveSop').addEventListener('click', () => {
-          if (!currentModalDishId) return;
-          sopNotes[currentModalDishId] = document.getElementById('modalSopInput').value.trim();
-          saveLocalState();
-          renderMenuGrid();
-          showToast('已儲存此餐點的製作方法 SOP');
-        });
-
-        // 單張更換餐點實拍照片
-        document.getElementById('inputDishPhoto').addEventListener('change', async (e) => {
-          const file = e.target.files?.[0];
-          if (!file || !currentModalDishId) return;
-          const rawUrl = await new Promise((res) => {
-            const reader = new FileReader();
-            reader.onload = (ev) => res(ev.target.result);
-            reader.readAsDataURL(file);
-          });
-          const optimized = await optimizeImageDataUrl(rawUrl, 480);
-          if (optimized) {
-            customImages[currentModalDishId] = optimized;
-            saveLocalState();
-            openDishModal(currentModalDishId);
-            renderMenuGrid();
-            showToast('已更新此餐點實拍圖');
-          }
-          e.target.value = '';
-        });
-
-        // 恢復為 GitHub 原圖 / 預設插圖
-        document.getElementById('btnRemovePhoto').addEventListener('click', () => {
-          if (!currentModalDishId) return;
-          delete customImages[currentModalDishId];
-          saveLocalState();
-          openDishModal(currentModalDishId);
-          renderMenuGrid();
-          showToast('已恢復為菜單原圖');
-        });
-
-        // 冰箱彈窗事件
-        document.getElementById('btnCloseFridgeModal').addEventListener('click', closeFridgeModal);
-        document.getElementById('btnCancelFridge').addEventListener('click', closeFridgeModal);
-        document.getElementById('fridgeModal').addEventListener('click', (e) => {
-          if (e.target.id === 'fridgeModal') closeFridgeModal();
-        });
-        document.getElementById('btnSaveFridge').addEventListener('click', () => {
-          const f = fridges.find((item) => item.id === currentEditingFridgeId);
-          if (f) {
-            f.note = document.getElementById('fridgeNoteInput').value.trim() || '（尚未填寫存放內容）';
-            saveLocalState();
-            renderFridges();
-            showToast(`已更新 ${f.label} 的存放配置`);
-          }
-          closeFridgeModal();
-        });
-
-        // 匯出 / 匯入 JSON
-        document.getElementById('btnExportJson').addEventListener('click', exportBackupJson);
-        document.getElementById('inputImportJson').addEventListener('change', (e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            try {
-              const data = JSON.parse(ev.target.result);
-              if (Array.isArray(data.fridges)) fridges = data.fridges;
-              if (data.sopNotes && typeof data.sopNotes === 'object') sopNotes = data.sopNotes;
-              if (data.customImages && typeof data.customImages === 'object') customImages = data.customImages;
-              saveLocalState();
-              renderFridges();
-              renderMenuGrid();
-              showToast('已成功還原 SOP、冰箱配置與圖片備份');
-            } catch (err) {
-              showToast('備份檔格式錯誤，無法匯入');
-            }
-          };
-          reader.readAsText(file);
-          e.target.value = '';
-        });
-
         // 鍵盤快速鍵（ESC 關閉彈窗、左右鍵切換餐點）
         document.addEventListener('keydown', (e) => {
           if (currentModalDishId) {
             if (e.key === 'Escape') closeDishModal();
-            else if (e.key === 'ArrowLeft' && document.activeElement.tagName !== 'TEXTAREA') navigateModalDish(-1);
-            else if (e.key === 'ArrowRight' && document.activeElement.tagName !== 'TEXTAREA') navigateModalDish(1);
-          } else if (currentEditingFridgeId && e.key === 'Escape') {
-            closeFridgeModal();
+            else if (e.key === 'ArrowLeft') navigateModalDish(-1);
+            else if (e.key === 'ArrowRight') navigateModalDish(1);
           }
         });
       });
