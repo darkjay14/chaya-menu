@@ -200,13 +200,15 @@
     /* Hero：全幅店面實拍 + 白色遮罩提亮 + 深色漸層 + 大留白 */
     .hero-lux { position: relative; overflow: hidden; background: linear-gradient(160deg, #221C17 0%, #33291F 55%, #1A1512 100%); }
     .hero-lux > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; animation: heroZoom 26s ease-in-out infinite alternate; }
-    .hero-lux::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,17,13,.45) 0%, rgba(23,17,13,.20) 42%, rgba(23,17,13,.85) 100%); }
-    .hero-lux .hero-veil { position: absolute; inset: 0; z-index: 1; background: rgba(250,247,241,.20); pointer-events: none; }
-    .hero-lux::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,17,13,.62) 0%, transparent 55%); pointer-events: none; }
+    .hero-lux::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,17,13,.52) 0%, rgba(23,17,13,.30) 42%, rgba(23,17,13,.90) 100%); }
+    .hero-lux .hero-veil { position: absolute; inset: 0; z-index: 1; background: rgba(250,247,241,.10); pointer-events: none; }
+    .hero-lux::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,17,13,.80) 0%, rgba(23,17,13,.45) 42%, transparent 68%); pointer-events: none; }
     @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
     .hero-lux .hero-inner { position: relative; z-index: 2; }
+    .hero-lux .hero-inner p { text-shadow: 0 1px 14px rgba(0,0,0,.65), 0 0 3px rgba(0,0,0,.4); }
+    .hero-lux .hero-inner h2 { text-shadow: 0 2px 24px rgba(0,0,0,.65); }
     .hero-eyebrow { letter-spacing: .42em; text-indent: .42em; }
-    .hero-title { font-size: clamp(2.5rem, 7vw, 4.4rem); line-height: 1.12; letter-spacing: .06em; text-shadow: 0 2px 30px rgba(0,0,0,.45); }
+    .hero-title { font-size: clamp(2.5rem, 7vw, 4.4rem); line-height: 1.12; letter-spacing: .06em; text-shadow: 0 2px 24px rgba(0,0,0,.65); }
     .hero-rule { width: 64px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
     .hero-stat + .hero-stat { border-left: 1px solid rgba(250,247,241,.28); }
     .hero-scroll { animation: heroBob 2.4s ease-in-out infinite; }
@@ -338,7 +340,7 @@
       <h2 class="hero-title font-serif font-black mt-5">WIRED CHAYA<br />茶屋</h2>
       <div class="hero-rule mt-6"></div>
       <p class="font-serif text-lg sm:text-2xl tracking-[0.14em] mt-6 text-washi/95">內場新人訓練手冊</p>
-      <p class="text-sm sm:text-base leading-relaxed text-washi/75 mt-3 max-w-xl">和風美學・標準作業與客製紅線。41 道餐點的出餐標準、站區分工與冰箱配置，全部收在這一冊。</p>
+      <p class="text-sm sm:text-base leading-relaxed text-washi/90 mt-3 max-w-xl">和風美學・標準作業與客製紅線。41 道餐點的出餐標準、站區分工與冰箱配置，全部收在這一冊。</p>
       <div class="flex flex-wrap gap-x-8 gap-y-3 mt-9 text-center">
         <div class="hero-stat pr-0 sm:pr-8"><p class="font-serif text-2xl sm:text-3xl font-bold leading-none">41</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">道餐點</p></div>
         <div class="hero-stat px-0 sm:px-8"><p class="font-serif text-2xl sm:text-3xl font-bold leading-none">5</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">大站區</p></div>
