@@ -345,14 +345,14 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-7 sm:space-y-8">
 
     <!-- 區塊一：廚房五大站區 & 八台冰箱配置（可折疊面板） -->
-    <section id="kitchenSpacePanel" class="bg-white/90 backdrop-blur-sm rounded-[1.75rem] border border-walnut/10 ring-1 ring-walnut/5 shadow-sm overflow-hidden">
+    <section id="kitchenSpacePanel" class="hidden bg-white/90 backdrop-blur-sm rounded-[1.75rem] border border-walnut/10 ring-1 ring-walnut/5 shadow-sm overflow-hidden">
       <div class="p-4 sm:p-5 border-b border-walnut/10 bg-gradient-to-r from-washiDark/70 to-white flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="font-serif text-base sm:text-lg font-bold text-walnut flex items-center gap-2">
             <span class="w-1.5 h-5 rounded-full bg-matcha inline-block"></span>
             廚房空間動線・五大站區與八台冰箱配置
           </h2>
-          <p class="text-xs text-walnutLight mt-0.5">點擊站區卡片可快速篩選負責餐點；點擊任一冰箱格子可記錄存放物料</p>
+          <p class="text-xs text-walnutLight mt-0.5">點擊站區卡片可快速篩選負責餐點；冰箱內容由內場統一更新</p>
         </div>
         <button id="btnCollapseSpace" type="button" class="text-xs text-walnutLight hover:text-walnut px-2.5 py-1 rounded-lg bg-washiDark/70">收合面板 ▲</button>
       </div>
@@ -706,7 +706,7 @@
       ];
 
       let fridges = [
-        { id: 'L1', side: 'left', label: '左 1｜冷藏', note: '（點擊填寫存放物料）' },
+        { id: 'L1', side: 'left', label: '左 1｜冷藏', note: '【上門】\n上層：豚骨濃縮湯、檸檬原汁\n下層左：蒸飯基底　中：雞肉蒸飯　右：牛肉蒸飯　後：素蒸飯材料、素蒸飯\n【下門】\n上層左：牛蒡絲　右：裙帶菜\n中層左：燙熟火鍋雞肉　右：煎烤雞腿\n下層：鍋燒麵湯底、清洗過的白米' },
         { id: 'L2', side: 'left', label: '左 2｜冷藏', note: '（點擊填寫存放物料）' },
         { id: 'L3', side: 'left', label: '左 3｜冷藏', note: '（點擊填寫存放物料）' },
         { id: 'L4', side: 'left', label: '左 4｜冷藏', note: '（點擊填寫存放物料）' },
@@ -1244,7 +1244,7 @@
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[11px] font-bold px-1.5 py-0.5 rounded ${badgeClass}">${f.label}</span>
               </div>
-              <p class="text-[11px] text-walnutLight leading-snug line-clamp-2">${escapeHtml(f.note)}</p>
+              <p class="text-[11px] text-walnutLight leading-snug whitespace-pre-line">${escapeHtml(f.note)}</p>
             </div>
           `;
         };
@@ -1512,10 +1512,14 @@
         renderCategoryTabs();
         renderMenuGrid();
 
-        // 空間與冰箱面板收合切換
+        // 空間與冰箱面板收合切換（預設收合，點開時滑到展開的面板）
         const spacePanel = document.getElementById('kitchenSpacePanel');
         const toggleSpace = () => {
+          const wasHidden = spacePanel.classList.contains('hidden');
           spacePanel.classList.toggle('hidden');
+          if (wasHidden) {
+            spacePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         };
         document.getElementById('btnToggleSpace').addEventListener('click', toggleSpace);
         document.getElementById('btnCollapseSpace').addEventListener('click', toggleSpace);
