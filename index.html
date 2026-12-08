@@ -1392,6 +1392,10 @@
     (function () {
       'use strict';
 
+      // 開啟頁面時一律回到最頂端，不沿用瀏覽器記住的捲動位置
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+
       // ==========================================
       // 1. 站區、分類與冰箱基礎資料
       // ==========================================
