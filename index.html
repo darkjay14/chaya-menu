@@ -280,7 +280,7 @@
   </div>
 
   <!-- 主導覽列與品牌識別 -->
-  <header class="sm:sticky sm:top-0 z-30 bg-washi/92 backdrop-blur-md border-b border-walnut/10">
+  <header class="sticky top-0 z-30 bg-washi/92 backdrop-blur-md border-b border-walnut/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <!-- 品牌雙識別 Logo（點一下回到最上頁） -->
       <div id="btnBackToTop" role="button" tabindex="0" class="flex items-center gap-3.5 text-left cursor-pointer select-none" title="回到最上頁">
@@ -2228,11 +2228,13 @@
         // 餐點搜尋按鈕：滑到搜尋列、分類與紅線快篩區
         document.getElementById('btnGotoSearch').addEventListener('click', () => {
           document.getElementById('dishSearch').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // 點頁首品牌（WIRED CHAYA 茶屋）回到最上頁
         const btnBackToTop = document.getElementById('btnBackToTop');
         const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
         btnBackToTop.addEventListener('click', scrollToTop);
         btnBackToTop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scrollToTop(); } });
-        });
         const knowledgeContent = document.getElementById('knowledgeContent');
         const btnToggleKnowledge = document.getElementById('btnToggleKnowledge');
         const toggleKnowledge = () => {
