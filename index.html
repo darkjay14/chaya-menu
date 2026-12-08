@@ -712,12 +712,12 @@
         { id: 'L4', side: 'left', label: '左 4｜冷藏', note: '【上門】\n上層：鬆餅粉漿、雞蛋布丁\n下層：雪見沾醬、橙醋沾醬、炸雞粉漿、炸魚粉漿、黑糖醬、鮭魚醃料、紙包鮭醬汁\n【下門】\n上層：豚骨高湯、雞白高湯、雪見豬鍋高湯\n下層：菜盤用高麗菜' },
         { id: 'L5', side: 'left', label: '左 5｜冷藏', note: '【上門】\n上層後排：芝麻葉、綜合生菜\n上層前排：山芹菜（待補）、待用蔬菜\n下層後排：奇異果、葡萄\n下層前排：無籽檸檬、番茄、藍莓\n【下門】\n上層：青蔥、青江菜\n中層：山芹菜\n下層：牛蒡、紅蘿蔔、杏鮑菇、小黃瓜、茄子' },
         { id: 'L6', side: 'left', label: '左 6｜冷藏', note: '【上門】\n上層：板豆腐、嫩豆腐、紅黃青椒\n下層：酪梨、鳳梨、紫蘇葉、青海菜\n【下門】\n上層：紫包心、羅曼、生菜\n下層：高麗菜' },
-        { id: 'R1', side: 'right', label: '右 1｜冷凍', note: '（點擊填寫存放物料）' },
-        { id: 'R2', side: 'right', label: '右 2｜冷凍', note: '（點擊填寫存放物料）' },
-        { id: 'R3', side: 'right', label: '右 3｜冷凍', note: '（點擊填寫存放物料）' },
-        { id: 'R4', side: 'right', label: '右 4｜冷凍', note: '（點擊填寫存放物料）' },
-        { id: 'R5', side: 'right', label: '右 5｜冷凍', note: '（點擊填寫存放物料）' },
-        { id: 'R6', side: 'right', label: '右 6｜冷凍', note: '（點擊填寫存放物料）' },
+        { id: 'R1', side: 'right', label: '右 1｜冷凍', note: '【上門】\n上層後排：青花菜、地瓜片、南瓜片\n上層前排：南瓜塊、開封的冷凍菜\n下層後排：薯條\n下層前排：玉米筍、預備薯條、公用食材\n【下門】\n冷凍烏龍麵' },
+        { id: 'R2', side: 'right', label: '右 2｜冷凍', note: '【上門】\n上層後排：冷凍蘿蔔泥、（忘了）、紅蘿蔔\n上層前排：豆皮、（忘了）、蛋皮\n中層：豬排\n下層：洋芋片\n【下門】\n上層：素肉、香草豬排、味噌牛排\n下層：咖哩醬、紅醬' },
+        { id: 'R3', side: 'right', label: '右 3｜冷凍', note: '【上門】\n上層：火鍋雞肉\n下層：南蠻雞肉\n【下門】\n上層：煎烤雞腿\n下層：唐揚炸雞塊' },
+        { id: 'R4', side: 'right', label: '右 4｜冷凍', note: '【上門】\n上層：海鮮湯底、熟豬肉片\n中層：豆乳麵湯底、蒸飯用鮭魚片\n下層：味噌牛肉鍋湯底\n【下門】\n上層：鬼頭刀魚\n中層：冷凍大炸蝦、章魚燒丸子、冷凍熟白長蝦\n下層：蛤蠣、石鍋飯海鮮料' },
+        { id: 'R5', side: 'right', label: '右 5｜冷凍', note: '【上門】\n上層：香草冰淇淋、抹茶冰淇淋、雞肉絲、七味醬\n下層：抹茶蛋糕卷、焙茶蛋糕卷\n【下門】\n上層後排：淡菜、中卷、火鍋魚片\n下層：冷凍豬肉片' },
+        { id: 'R6', side: 'right', label: '右 6｜冷凍', note: '【上門】\n上層：牛小排、紅豆泥、栗子、紅藜麥、黑豆\n下層：蕨餅、白玉丸子、冷凍菠菜\n【下門】\n上層：壽喜燒牛肉包裝\n下層：雞肉丸子' },
       ];
 
       // ==========================================
@@ -1521,6 +1521,222 @@
           </div>
         `;
 
+        const r1Diagram = `
+          <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-walnutLight mb-2"><span><span style="color:#365F46">●</span> 菜</span><span><span style="color:#B84E0B">●</span> 主食</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+            <div class="rounded-lg border border-indigoFrost/25 bg-white p-2">
+              <div class="text-[11px] font-bold text-indigoFrost mb-1.5">上門</div>
+              <div class="text-[10px] text-walnutLight mb-1">上層・後排</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E5EFE7;border:1px dashed #365F46;">青花菜<span class="block text-[9px] text-walnutLight">菜</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E5EFE7;border:1px dashed #365F46;">地瓜片<span class="block text-[9px] text-walnutLight">菜</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E5EFE7;border:1px dashed #365F46;">南瓜片<span class="block text-[9px] text-walnutLight">菜</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">上層・前排</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E5EFE7;border-left:4px solid #365F46;">南瓜塊<span class="block text-[9px] text-walnutLight">菜</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E5EFE7;border-left:4px solid #365F46;">開封的冷凍菜<span class="block text-[9px] text-walnutLight">菜</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">下層・後排</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E5EFE7;border:1px dashed #365F46;">薯條<span class="block text-[9px] text-walnutLight">菜</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">下層・前排</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E5EFE7;border-left:4px solid #365F46;">玉米筍<span class="block text-[9px] text-walnutLight">菜</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E5EFE7;border-left:4px solid #365F46;">預備薯條<span class="block text-[9px] text-walnutLight">菜</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E5EFE7;border-left:4px solid #365F46;">公用食材<span class="block text-[9px] text-walnutLight">公用</span></div>
+              </div>
+            </div>
+            <div class="rounded-lg border border-indigoFrost/25 bg-white p-2">
+              <div class="text-[11px] font-bold text-indigoFrost mb-1.5">下門</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FBEEDF;border-left:4px solid #B84E0B;">冷凍烏龍麵<span class="block text-[9px] text-walnutLight">主食</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const r2Diagram = `
+          <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-walnutLight mb-2"><span><span style="color:#365F46">●</span> 菜／豆</span><span><span style="color:#2E4A75">●</span> 蛋／甜點</span><span><span style="color:#A93226">●</span> 肉</span><span><span style="color:#C8A25E">●</span> 醬</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+            <div class="rounded-lg border border-indigoFrost/25 bg-white p-2">
+              <div class="text-[11px] font-bold text-indigoFrost mb-1.5">上門</div>
+              <div class="text-[10px] text-walnutLight mb-1">上層・後排</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E5EFE7;border:1px dashed #365F46;">冷凍蘿蔔泥<span class="block text-[9px] text-walnutLight">菜</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#EEEEEE;border:1px dashed #999999;">（忘了）<span class="block text-[9px] text-walnutLight">待確認</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E5EFE7;border:1px dashed #365F46;">紅蘿蔔<span class="block text-[9px] text-walnutLight">菜</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">上層・前排</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E5EFE7;border-left:4px solid #365F46;">豆皮<span class="block text-[9px] text-walnutLight">豆</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#EEEEEE;border:1px dashed #999999;">（忘了）<span class="block text-[9px] text-walnutLight">待確認</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7EDF7;border-left:4px solid #2E4A75;">蛋皮<span class="block text-[9px] text-walnutLight">蛋</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">中層</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">豬排<span class="block text-[9px] text-walnutLight">肉</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">下層</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7EDF7;border-left:4px solid #2E4A75;">洋芋片<span class="block text-[9px] text-walnutLight">甜點</span></div>
+              </div>
+            </div>
+            <div class="rounded-lg border border-indigoFrost/25 bg-white p-2">
+              <div class="text-[11px] font-bold text-indigoFrost mb-1.5">下門</div>
+              <div class="text-[10px] text-walnutLight mb-1">上層</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">素肉<span class="block text-[9px] text-walnutLight">肉</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">香草豬排<span class="block text-[9px] text-walnutLight">肉</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">味噌牛排<span class="block text-[9px] text-walnutLight">肉</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">下層</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FBF3DF;border-left:4px solid #C8A25E;">咖哩醬<span class="block text-[9px] text-walnutLight">醬</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FBF3DF;border-left:4px solid #C8A25E;">紅醬<span class="block text-[9px] text-walnutLight">醬</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const r3Diagram = `
+          <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-walnutLight mb-2"><span><span style="color:#A93226">●</span> 肉</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+            <div class="rounded-lg border border-indigoFrost/25 bg-white p-2">
+              <div class="text-[11px] font-bold text-indigoFrost mb-1.5">上門</div>
+              <div class="text-[10px] text-walnutLight mb-1">上層</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">火鍋雞肉<span class="block text-[9px] text-walnutLight">肉</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">下層</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">南蠻雞肉<span class="block text-[9px] text-walnutLight">肉</span></div>
+              </div>
+            </div>
+            <div class="rounded-lg border border-indigoFrost/25 bg-white p-2">
+              <div class="text-[11px] font-bold text-indigoFrost mb-1.5">下門</div>
+              <div class="text-[10px] text-walnutLight mb-1">上層</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">煎烤雞腿<span class="block text-[9px] text-walnutLight">肉</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">下層</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">唐揚炸雞塊<span class="block text-[9px] text-walnutLight">肉</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const r4Diagram = `
+          <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-walnutLight mb-2"><span><span style="color:#316A76">●</span> 湯</span><span><span style="color:#A93226">●</span> 肉／海鮮</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+            <div class="rounded-lg border border-indigoFrost/25 bg-white p-2">
+              <div class="text-[11px] font-bold text-indigoFrost mb-1.5">上門</div>
+              <div class="text-[10px] text-walnutLight mb-1">上層</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7F1F4;border-left:4px solid #316A76;">海鮮湯底<span class="block text-[9px] text-walnutLight">湯</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">熟豬肉片<span class="block text-[9px] text-walnutLight">肉</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">中層</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7F1F4;border-left:4px solid #316A76;">豆乳麵湯底<span class="block text-[9px] text-walnutLight">湯</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">蒸飯用鮭魚片<span class="block text-[9px] text-walnutLight">魚</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">下層</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7F1F4;border-left:4px solid #316A76;">味噌牛肉鍋湯底<span class="block text-[9px] text-walnutLight">湯</span></div>
+              </div>
+            </div>
+            <div class="rounded-lg border border-indigoFrost/25 bg-white p-2">
+              <div class="text-[11px] font-bold text-indigoFrost mb-1.5">下門</div>
+              <div class="text-[10px] text-walnutLight mb-1">上層</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">鬼頭刀魚<span class="block text-[9px] text-walnutLight">魚</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">中層</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">冷凍大炸蝦<span class="block text-[9px] text-walnutLight">海鮮</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">章魚燒丸子<span class="block text-[9px] text-walnutLight">海鮮</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">冷凍熟白長蝦<span class="block text-[9px] text-walnutLight">海鮮</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">下層</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">蛤蠣<span class="block text-[9px] text-walnutLight">海鮮</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">石鍋飯海鮮料<span class="block text-[9px] text-walnutLight">海鮮</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const r5Diagram = `
+          <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-walnutLight mb-2"><span><span style="color:#2E4A75">●</span> 甜點／冰</span><span><span style="color:#A93226">●</span> 肉／海鮮</span><span><span style="color:#C8A25E">●</span> 醬</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+            <div class="rounded-lg border border-indigoFrost/25 bg-white p-2">
+              <div class="text-[11px] font-bold text-indigoFrost mb-1.5">上門</div>
+              <div class="text-[10px] text-walnutLight mb-1">上層</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7EDF7;border-left:4px solid #2E4A75;">香草冰淇淋<span class="block text-[9px] text-walnutLight">冰</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7EDF7;border-left:4px solid #2E4A75;">抹茶冰淇淋<span class="block text-[9px] text-walnutLight">冰</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">雞肉絲<span class="block text-[9px] text-walnutLight">肉</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FBF3DF;border-left:4px solid #C8A25E;">七味醬<span class="block text-[9px] text-walnutLight">醬</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">下層</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7EDF7;border-left:4px solid #2E4A75;">抹茶蛋糕卷<span class="block text-[9px] text-walnutLight">甜點</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7EDF7;border-left:4px solid #2E4A75;">焙茶蛋糕卷<span class="block text-[9px] text-walnutLight">甜點</span></div>
+              </div>
+            </div>
+            <div class="rounded-lg border border-indigoFrost/25 bg-white p-2">
+              <div class="text-[11px] font-bold text-indigoFrost mb-1.5">下門</div>
+              <div class="text-[10px] text-walnutLight mb-1">上層・後排</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border:1px dashed #A93226;">淡菜<span class="block text-[9px] text-walnutLight">海鮮</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border:1px dashed #A93226;">中卷<span class="block text-[9px] text-walnutLight">海鮮</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border:1px dashed #A93226;">火鍋魚片<span class="block text-[9px] text-walnutLight">魚</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">下層</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">冷凍豬肉片<span class="block text-[9px] text-walnutLight">肉</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const r6Diagram = `
+          <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-walnutLight mb-2"><span><span style="color:#A93226">●</span> 肉</span><span><span style="color:#2E4A75">●</span> 甜點</span><span><span style="color:#365F46">●</span> 菜</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+            <div class="rounded-lg border border-indigoFrost/25 bg-white p-2">
+              <div class="text-[11px] font-bold text-indigoFrost mb-1.5">上門</div>
+              <div class="text-[10px] text-walnutLight mb-1">上層</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">牛小排<span class="block text-[9px] text-walnutLight">肉</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7EDF7;border-left:4px solid #2E4A75;">紅豆泥<span class="block text-[9px] text-walnutLight">甜點</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7EDF7;border-left:4px solid #2E4A75;">栗子<span class="block text-[9px] text-walnutLight">甜點</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7EDF7;border-left:4px solid #2E4A75;">紅藜麥<span class="block text-[9px] text-walnutLight">甜點</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7EDF7;border-left:4px solid #2E4A75;">黑豆<span class="block text-[9px] text-walnutLight">甜點</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">下層</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7EDF7;border-left:4px solid #2E4A75;">蕨餅<span class="block text-[9px] text-walnutLight">甜點</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E7EDF7;border-left:4px solid #2E4A75;">白玉丸子<span class="block text-[9px] text-walnutLight">甜點</span></div>
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#E5EFE7;border-left:4px solid #365F46;">冷凍菠菜<span class="block text-[9px] text-walnutLight">菜</span></div>
+              </div>
+            </div>
+            <div class="rounded-lg border border-indigoFrost/25 bg-white p-2">
+              <div class="text-[11px] font-bold text-indigoFrost mb-1.5">下門</div>
+              <div class="text-[10px] text-walnutLight mb-1">上層</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">壽喜燒牛肉包裝<span class="block text-[9px] text-walnutLight">肉</span></div>
+              </div>
+              <div class="text-[10px] text-walnutLight mt-2 mb-1">下層</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <div class="rounded-md px-1 py-1.5 text-center text-[11px] leading-tight" style="background:#FAE9E6;border-left:4px solid #A93226;">雞肉丸子<span class="block text-[9px] text-walnutLight">肉</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+
         const buildCard = (f) => {
           const isLeft = f.side === 'left';
           const isL1 = f.id === 'L1';
@@ -1529,10 +1745,16 @@
           const isL4 = f.id === 'L4';
           const isL5 = f.id === 'L5';
           const isL6 = f.id === 'L6';
+          const isR1 = f.id === 'R1';
+          const isR2 = f.id === 'R2';
+          const isR3 = f.id === 'R3';
+          const isR4 = f.id === 'R4';
+          const isR5 = f.id === 'R5';
+          const isR6 = f.id === 'R6';
           const badgeClass = isLeft ? 'bg-celadon text-white' : 'bg-indigoFrost text-white';
           const borderClass = isLeft ? 'border-celadon/25 hover:border-celadon' : 'border-indigoFrost/25 hover:border-indigoFrost';
-          const spanClass = (isL1 || isL2 || isL3 || isL4 || isL5 || isL6) ? ' col-span-2 sm:col-span-4' : '';
-          const diagram = isL1 ? l1Diagram : (isL2 ? l2Diagram : (isL3 ? l3Diagram : (isL4 ? l4Diagram : (isL5 ? l5Diagram : (isL6 ? l6Diagram : null)))));
+          const spanClass = (isL1 || isL2 || isL3 || isL4 || isL5 || isL6 || isR1 || isR2 || isR3 || isR4 || isR5 || isR6) ? ' col-span-2 sm:col-span-4' : '';
+          const diagram = isL1 ? l1Diagram : (isL2 ? l2Diagram : (isL3 ? l3Diagram : (isL4 ? l4Diagram : (isL5 ? l5Diagram : (isL6 ? l6Diagram : (isR1 ? r1Diagram : (isR2 ? r2Diagram : (isR3 ? r3Diagram : (isR4 ? r4Diagram : (isR5 ? r5Diagram : (isR6 ? r6Diagram : null)))))))))));
           return `
             <div class="text-left bg-white/95 rounded-xl p-3 border ${borderClass} flex flex-col justify-between min-h-[84px]${spanClass}">
               <div class="flex items-center justify-between gap-1 mb-1">
