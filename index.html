@@ -2126,12 +2126,17 @@
                   <p class="text-xs text-walnutLight mt-1.5 line-clamp-2 leading-relaxed">${escapeHtml(previewIngredients)}</p>
                 </div>
 
-                <!-- 標籤列 -->
-                <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-walnut/10">
-                  ${hasAlert ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-terracottaLight text-terracotta border border-terracotta/25 inline-flex items-center gap-1">${ico('alert')}紅線注意</span>` : ''}
-                  ${item.refill ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-brassLight text-walnut border border-brass/30 inline-flex items-center gap-1">${ico('sauce')}續醬/加購</span>` : ''}
-                  ${item.layers.length > 0 ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-celadonLight text-celadon border border-celadon/25 inline-flex items-center gap-1">${ico('layers')}依序組裝</span>` : ''}
-                  <span class="ml-auto text-[13px] text-brass font-bold whitespace-nowrap">NT$ ${item.price}</span><span class="text-[11px] text-matcha font-medium">查看作法 →</span>
+                <!-- 標籤列：晶片一列、價格與查看作法固定一列，避免換行位置不一致 -->
+                <div class="pt-2.5 border-t border-walnut/10 flex flex-col gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5 min-h-[22px]">
+                    ${hasAlert ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-terracottaLight text-terracotta border border-terracotta/25 inline-flex items-center gap-1">${ico('alert')}紅線注意</span>` : ''}
+                    ${item.refill ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-brassLight text-walnut border border-brass/30 inline-flex items-center gap-1">${ico('sauce')}續醬/加購</span>` : ''}
+                    ${item.layers.length > 0 ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-celadonLight text-celadon border border-celadon/25 inline-flex items-center gap-1">${ico('layers')}依序組裝</span>` : ''}
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-[13px] text-brass font-bold whitespace-nowrap" style="font-variant-numeric:tabular-nums">NT$ ${item.price}</span>
+                    <span class="text-[11px] text-matcha font-medium">查看作法 →</span>
+                  </div>
                 </div>
               </div>
             </article>
