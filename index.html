@@ -2322,17 +2322,21 @@
           sg.fillStyle = grad;
           sg.fillRect(0, 0, 32, 32);
           let SW, SH, flakes = [];
+          const SNOW_SCALE = 0.75; // 畫布降解析度繪製，雪花更柔和也更省效能
           const snowResize = () => {
-            SW = snowCanvas.width = window.innerWidth;
-            SH = snowCanvas.height = window.innerHeight;
-            const count = Math.min(110, Math.floor(SW * SH / 16000));
+            SW = window.innerWidth;
+            SH = window.innerHeight;
+            snowCanvas.width = Math.floor(SW * SNOW_SCALE);
+            snowCanvas.height = Math.floor(SH * SNOW_SCALE);
+            sctx.setTransform(SNOW_SCALE, 0, 0, SNOW_SCALE, 0, 0);
+            const count = Math.min(60, Math.floor(SW * SH / 22000));
             flakes = Array.from({ length: count }, () => {
               const r = 1 + Math.random() * 2.6;
               return {
                 x: Math.random() * SW,
                 y: Math.random() * SH,
                 r,
-                s: 0.35 + r * 0.28 + Math.random() * 0.3,
+                s: (0.35 + r * 0.28 + Math.random() * 0.3) * 2,
                 phase: Math.random() * Math.PI * 2,
                 sway: 0.4 + Math.random() * 0.9,
                 o: 0.35 + Math.random() * 0.5
@@ -2342,8 +2346,12 @@
           snowResize();
           window.addEventListener('resize', snowResize);
           let snowT = 0;
-          const snowTick = () => {
-            snowT += 0.008;
+          let snowLast = 0;
+          const snowTick = (now) => {
+            requestAnimationFrame(snowTick);
+            if (now - snowLast < 33) return; // 限速約 30fps，雪慢飄不需要 60fps
+            snowLast = now;
+            snowT += 0.016;
             sctx.clearRect(0, 0, SW, SH);
             for (const f of flakes) {
               f.y += f.s;
@@ -2355,7 +2363,6 @@
               sctx.drawImage(sprite, f.x - d / 2, f.y - d / 2, d, d);
             }
             sctx.globalAlpha = 1;
-            requestAnimationFrame(snowTick);
           };
           requestAnimationFrame(snowTick);
         }
