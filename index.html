@@ -273,14 +273,10 @@
         <span class="inline-block w-2 h-2 rounded-full bg-brass"></span>
         <span class="font-serif">BOOK &amp; CAFE｜編譯和食・內場實務指南</span>
       </div>
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] tracking-normal text-washi/80 whitespace-nowrap">
-        <span>全品項 41 道</span>
-        <span class="hidden sm:inline">•</span>
-        <span>5 大站區</span>
-        <span class="hidden sm:inline">•</span>
-        <span>12 台冰箱配置</span>
-        <span class="hidden sm:inline">•</span>
-        <span>員工福利指南</span>
+      <div class="flex items-center gap-2.5 text-[11px] tracking-normal whitespace-nowrap" aria-hidden="true">
+        <span id="bannerPhraseJp" class="font-serif text-[13px] tracking-[0.28em] text-washi/95 transition-opacity duration-700">一期一會</span>
+        <span class="text-brass">·</span>
+        <span id="bannerPhraseEn" class="tracking-[0.22em] text-washi/60 transition-opacity duration-700">ICHI-GO ICHI-E</span>
       </div>
     </div>
   </div>
@@ -2441,6 +2437,44 @@
             });
           }, { threshold: 0.4 });
           heroCounts.forEach((el) => countIO.observe(el));
+        }
+
+        // 頂部橫幅日英短句：隨機出現，緩慢輪換
+        const bannerPhrases = [
+          ['一期一會', 'ICHI-GO ICHI-E'],
+          ['おもてなしの心', 'THE SPIRIT OF OMOTENASHI'],
+          ['季節を味わう', 'TASTE THE SEASON'],
+          ['本とお茶のある暮らし', 'LIFE WITH BOOKS & TEA'],
+          ['日日是好日', 'EVERY DAY IS A GOOD DAY'],
+          ['心を込めて', 'WITH ALL OUR HEART'],
+          ['旬をいただく', 'SAVOUR THE SEASON'],
+          ['静けさの一杯', 'A QUIET CUP'],
+          ['和の心', 'THE SPIRIT OF WA'],
+          ['一汁一菜', 'ICHI-JU ISSAI']
+        ];
+        const bannerJp = document.getElementById('bannerPhraseJp');
+        const bannerEn = document.getElementById('bannerPhraseEn');
+        if (bannerJp && bannerEn) {
+          let phraseIdx = Math.floor(Math.random() * bannerPhrases.length);
+          const showPhrase = () => {
+            bannerJp.textContent = bannerPhrases[phraseIdx][0];
+            bannerEn.textContent = bannerPhrases[phraseIdx][1];
+          };
+          showPhrase();
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setInterval(() => {
+              bannerJp.style.opacity = '0';
+              bannerEn.style.opacity = '0';
+              setTimeout(() => {
+                let next = phraseIdx;
+                while (next === phraseIdx) next = Math.floor(Math.random() * bannerPhrases.length);
+                phraseIdx = next;
+                showPhrase();
+                bannerJp.style.opacity = '1';
+                bannerEn.style.opacity = '1';
+              }, 700);
+            }, 8000);
+          }
         }
 
         // 餐點搜尋按鈕：滑到搜尋列、分類與紅線快篩區
