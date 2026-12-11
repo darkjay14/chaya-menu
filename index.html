@@ -211,6 +211,9 @@
     .hero-lux .hero-inner h2 { text-shadow: 0 2px 24px rgba(0,0,0,.65); }
     .hero-eyebrow { letter-spacing: .42em; text-indent: .42em; }
 
+    /* 頁尾朱印落款 */
+    .seal-stamp { display: inline-grid; grid-template-columns: 1fr 1fr; width: 2.1rem; height: 2.1rem; padding: .3rem; margin-left: .5rem; background: #B54434; color: #FAF7F1; border-radius: .45rem; transform: rotate(-3deg); font-family: "Noto Serif TC", Georgia, serif; font-weight: 700; font-size: .72rem; line-height: 1.2; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.35); vertical-align: middle; }
+
     .hero-title { font-size: clamp(2.5rem, 7vw, 4.4rem); line-height: 1.12; letter-spacing: .06em; text-shadow: 0 2px 24px rgba(0,0,0,.65); }
     .hero-rule { width: 64px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
     .hero-stat + .hero-stat { border-left: 1px solid rgba(250,247,241,.28); }
@@ -341,10 +344,10 @@
       <p class="font-serif text-lg sm:text-2xl tracking-[0.14em] mt-6 text-washi/95">內場新人訓練手冊</p>
       <p class="text-sm sm:text-base leading-relaxed text-washi/90 mt-3 max-w-xl">和風美學・標準作業流程。茶屋餐點的出餐標準、站區分工與冰箱配置，全部收在這一冊。</p>
       <div class="flex flex-wrap gap-x-8 gap-y-3 mt-9 text-center">
-        <div class="hero-stat pr-0 sm:pr-8"><p class="font-serif text-2xl sm:text-3xl font-bold leading-none">41</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">道餐點</p></div>
-        <div class="hero-stat px-0 sm:px-8"><p class="font-serif text-2xl sm:text-3xl font-bold leading-none">5</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">大站區</p></div>
-        <div class="hero-stat px-0 sm:px-8"><p class="font-serif text-2xl sm:text-3xl font-bold leading-none">12</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">台冰箱</p></div>
-        <div class="hero-stat pl-0 sm:pl-8"><p class="font-serif text-2xl sm:text-3xl font-bold leading-none">6</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">項福利</p></div>
+        <div class="hero-stat pr-0 sm:pr-8"><p class="hero-count font-serif text-2xl sm:text-3xl font-bold leading-none" style="font-variant-numeric:tabular-nums" data-count="41">41</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">道餐點</p></div>
+        <div class="hero-stat px-0 sm:px-8"><p class="hero-count font-serif text-2xl sm:text-3xl font-bold leading-none" style="font-variant-numeric:tabular-nums" data-count="5">5</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">大站區</p></div>
+        <div class="hero-stat px-0 sm:px-8"><p class="hero-count font-serif text-2xl sm:text-3xl font-bold leading-none" style="font-variant-numeric:tabular-nums" data-count="12">12</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">台冰箱</p></div>
+        <div class="hero-stat pl-0 sm:pl-8"><p class="hero-count font-serif text-2xl sm:text-3xl font-bold leading-none" style="font-variant-numeric:tabular-nums" data-count="6">6</p><p class="text-[11px] tracking-[0.22em] text-washi/70 mt-1.5">項福利</p></div>
       </div>
       <a href="#kitchenSpacePanel" class="hero-scroll inline-flex items-center gap-2 mt-10 text-[11px] tracking-[0.3em] text-washi/80 hover:text-washi transition">向下捲動開始
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
@@ -634,7 +637,16 @@
 
     <!-- 空狀態提示 -->
     <div id="emptyState" class="hidden bg-white/85 rounded-[1.75rem] border border-dashed border-walnut/25 p-10 text-center space-y-3">
-      <div class="flex justify-center text-brass"><svg class="ico" style="width:2.2rem;height:2.2rem" aria-hidden="true"><use href="#i-cup"/></svg></div>
+      <div class="flex justify-center text-brass">
+        <svg viewBox="0 0 96 72" class="w-20 h-[3.75rem]" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M60 4 L79 33" />
+          <path d="M71 3 L86 29" />
+          <ellipse cx="44" cy="34" rx="34" ry="7" />
+          <ellipse cx="44" cy="34" rx="23" ry="3.8" stroke-dasharray="3 4" opacity=".5" />
+          <path d="M10 34 C12 52 26 62 44 62 C62 62 76 52 78 34" />
+          <path d="M36 62 L35 67 M52 62 L53 67 M32 67 h24" />
+        </svg>
+      </div>
       <h3 class="font-serif text-base font-bold text-walnut">找不到符合條件的餐點</h3>
       <p class="text-xs text-walnutLight">請嘗試清除搜尋關鍵字或切換其他站區與紅線條件。</p>
       <button id="btnEmptyReset" type="button" class="px-4 py-2 rounded-xl bg-walnut text-washi text-xs font-medium hover:bg-walnutLight transition">顯示全部 41 道餐點</button>
@@ -821,7 +833,7 @@
   <footer class="footer-lux mt-10 sm:mt-14 py-10 px-4 text-center text-xs text-washi/70">
     <p class="font-serif text-sm tracking-[0.2em] text-washi">WIRED CHAYA 茶屋 × TSUTAYA BOOKSTORE 蔦屋書店</p>
     <p class="mt-1.5 tracking-widest text-washi/50">內場新人訓練手冊</p>
-    <p class="mt-1.5 tracking-widest text-washi/50">內場小羊整理製作 · <a href="mailto:darkjay@me.com" class="text-washi/70 underline underline-offset-2 hover:text-washi">聯繫我</a></p>
+    <p class="mt-1.5 tracking-widest text-washi/50">內場小羊整理製作 · <a href="mailto:darkjay@me.com" class="text-washi/70 underline underline-offset-2 hover:text-washi">聯繫我</a><span class="seal-stamp" aria-hidden="true"><span>小</span><span>內</span><span>羊</span><span>場</span></span></p>
     <div class="w-10 h-px bg-[#C8A25E]/60 mx-auto my-5"></div>
 
     <p class="mt-2 text-[11px] leading-relaxed text-washi/45 max-w-2xl mx-auto">餐點售價依官方菜單，另加 10% 服務費。</p>
@@ -2104,7 +2116,6 @@
                 <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-walnut/80 text-washi backdrop-blur-sm">
                   ${item.station}
                 </span>
-                ${hasSop ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-matcha text-washi shadow-sm">已補 SOP</span>` : ''}
               </div>
 
               <!-- 卡片內容 -->
@@ -2399,6 +2410,32 @@
             sctx.globalAlpha = 1;
           };
           requestAnimationFrame(snowTick);
+        }
+
+        // Hero 數字滾動計數（進入畫面時觸發一次，尊重減少動態偏好）
+        const heroCounts = document.querySelectorAll('.hero-count');
+        if (heroCounts.length) {
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const runCount = (el) => {
+            const target = parseInt(el.dataset.count, 10) || 0;
+            if (reduceMotion) { el.textContent = target; return; }
+            const dur = 900;
+            let start = null;
+            const step = (now) => {
+              if (!start) start = now;
+              const t = Math.min((now - start) / dur, 1);
+              const eased = 1 - Math.pow(1 - t, 3);
+              el.textContent = Math.round(target * eased);
+              if (t < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          };
+          const countIO = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              if (en.isIntersecting) { runCount(en.target); countIO.unobserve(en.target); }
+            });
+          }, { threshold: 0.4 });
+          heroCounts.forEach((el) => countIO.observe(el));
         }
 
         // 餐點搜尋按鈕：滑到搜尋列、分類與紅線快篩區
