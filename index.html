@@ -356,6 +356,16 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-7 sm:space-y-8">
 
     <!-- 區塊一：廚房五大站區 & 十二台冰箱配置（可折疊面板） -->
+    <button id="spaceTitleBar" type="button" aria-expanded="false" aria-controls="kitchenSpacePanel" class="w-full text-left rounded-[1.75rem] border border-walnut/10 ring-1 ring-walnut/5 shadow-sm overflow-hidden bg-gradient-to-r from-washiDark/70 to-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2 hover:border-matcha/40 transition">
+      <span>
+        <span class="font-serif text-base sm:text-lg font-bold text-walnut flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full bg-matcha inline-block"></span>
+          廚房空間動線・五大站區與十二台冰箱配置
+        </span>
+        <span class="block text-xs text-walnutLight mt-0.5">點擊站區卡片可快速篩選負責餐點；冰箱內容由內場統一更新</span>
+      </span>
+      <span class="inline-flex items-center gap-1 text-xs text-walnutLight px-2.5 py-1 rounded-lg bg-washiDark/70">點擊展開 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span>
+    </button>
     <section id="kitchenSpacePanel" class="hidden bg-white/90 backdrop-blur-sm rounded-[1.75rem] border border-walnut/10 ring-1 ring-walnut/5 shadow-sm overflow-hidden">
       <div class="p-4 sm:p-5 border-b border-walnut/10 bg-gradient-to-r from-washiDark/70 to-white flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -410,6 +420,16 @@
 
 
     <!-- 區塊：員工福利專區（可折疊面板） -->
+    <button id="benefitsTitleBar" type="button" aria-expanded="false" aria-controls="employeeBenefitsPanel" class="w-full text-left rounded-[1.75rem] border border-brass/25 ring-1 ring-brass/10 shadow-sm overflow-hidden bg-gradient-to-r from-brassLight/85 via-washi to-matchaLight/50 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2 hover:border-brass/50 transition">
+      <span>
+        <span class="font-serif text-base sm:text-lg font-bold text-walnut flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full bg-brass inline-block"></span>
+          員工福利制度・夥伴專屬照顧與優惠
+        </span>
+        <span class="block text-xs text-walnutLight mt-0.5">WIRED CHAYA 茶屋 × 蔦屋書店・六大完整福利項目一覽</span>
+      </span>
+      <span class="inline-flex items-center gap-1 text-xs text-walnutLight px-2.5 py-1 rounded-lg bg-white/80 border border-walnut/10">點擊展開 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span>
+    </button>
     <section id="employeeBenefitsPanel" class="hidden bg-white/95 backdrop-blur-sm rounded-[1.75rem] border border-brass/25 ring-1 ring-brass/10 shadow-sm overflow-hidden">
       <div class="p-4 sm:p-5 border-b border-brass/20 bg-gradient-to-r from-brassLight/85 via-washi to-matchaLight/50 flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -646,7 +666,7 @@
 
     <!-- 相關知識專區：蔦屋書店在台灣門市一覽 -->
     <section id="knowledgePanel" style="scroll-margin-top: 84px;" class="bg-white/95 backdrop-blur-sm rounded-[1.75rem] border border-walnut/10 ring-1 ring-walnut/5 shadow-sm overflow-hidden">
-      <div class="p-4 sm:p-5 border-b border-walnut/10 bg-gradient-to-r from-washiDark/70 to-white flex flex-wrap items-center justify-between gap-2">
+      <div id="knowledgeHeader" class="p-4 sm:p-5 border-b border-walnut/10 bg-gradient-to-r from-washiDark/70 to-white flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none">
         <div>
           <h2 class="font-serif text-base sm:text-lg font-bold text-walnut flex items-center gap-2">
             <span class="w-1.5 h-5 rounded-full bg-matcha inline-block"></span>
@@ -654,7 +674,7 @@
           </h2>
           <p class="text-xs text-walnutLight mt-0.5">蔦屋書店（TSUTAYA BOOKSTORE）在台灣門市一覽</p>
         </div>
-        <button id="btnToggleKnowledge" type="button" class="text-xs text-walnutLight hover:text-walnut px-2.5 py-1 rounded-lg bg-white/80 border border-walnut/10">展開知識 ▼</button>
+        <button id="btnToggleKnowledge" type="button" aria-expanded="false" aria-controls="knowledgeContent" class="text-xs text-walnutLight hover:text-walnut px-2.5 py-1 rounded-lg bg-white/80 border border-walnut/10">點擊展開 ▼</button>
       </div>
       <div id="knowledgeContent" class="hidden p-4 sm:p-5 space-y-4">
         <figure class="rounded-xl overflow-hidden border border-walnut/10 bg-white">
@@ -764,7 +784,7 @@
 
     <!-- 配方表・食譜（照片版） -->
     <section id="recipePanel" style="scroll-margin-top: 84px;" class="bg-white/95 backdrop-blur-sm rounded-[1.75rem] border border-walnut/10 ring-1 ring-walnut/5 shadow-sm overflow-hidden">
-      <div class="p-4 sm:p-5 border-b border-walnut/10 bg-gradient-to-r from-washiDark/70 to-white flex flex-wrap items-center justify-between gap-2">
+      <div id="recipeHeader" class="p-4 sm:p-5 border-b border-walnut/10 bg-gradient-to-r from-washiDark/70 to-white flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none">
         <div>
           <h2 class="font-serif text-base sm:text-lg font-bold text-walnut flex items-center gap-2">
             <span class="w-1.5 h-5 rounded-full bg-brass inline-block"></span>
@@ -772,7 +792,7 @@
           </h2>
           <p class="text-xs text-walnutLight mt-0.5">內場備料配方原表：照片版＋可搜尋文字版</p>
         </div>
-        <button id="btnToggleRecipe" type="button" class="text-xs text-walnutLight hover:text-walnut px-2.5 py-1 rounded-lg bg-white/80 border border-walnut/10">展開配方 ▼</button>
+        <button id="btnToggleRecipe" type="button" aria-expanded="false" aria-controls="recipeContent" class="text-xs text-walnutLight hover:text-walnut px-2.5 py-1 rounded-lg bg-white/80 border border-walnut/10">點擊展開 ▼</button>
       </div>
       <div id="recipeContent" class="hidden p-4 sm:p-5 space-y-4">
         <div class="rounded-xl border border-walnut/10 bg-white p-3 space-y-3">
@@ -2247,29 +2267,43 @@
         renderCategoryTabs();
         renderMenuGrid();
 
-        // 空間與冰箱面板收合切換（預設收合，點開時滑到展開的面板）
+        // 空間與冰箱面板收合切換（預設收合只顯示標題列，點開時滑到展開的面板）
         const spacePanel = document.getElementById('kitchenSpacePanel');
+        const spaceTitleBar = document.getElementById('spaceTitleBar');
         const toggleSpace = () => {
           const wasHidden = spacePanel.classList.contains('hidden');
           spacePanel.classList.toggle('hidden');
+          spaceTitleBar.classList.toggle('hidden', wasHidden);
+          spaceTitleBar.setAttribute('aria-expanded', String(wasHidden));
           if (wasHidden) {
             spacePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         };
         document.getElementById('btnToggleSpace').addEventListener('click', toggleSpace);
         document.getElementById('btnCollapseSpace').addEventListener('click', toggleSpace);
+        spaceTitleBar.addEventListener('click', toggleSpace);
 
-        // 員工福利面板展開 / 收合與捲動定位
+        // 員工福利面板展開 / 收合與捲動定位（預設收合只顯示標題列）
         const benefitsPanel = document.getElementById('employeeBenefitsPanel');
+        const benefitsTitleBar = document.getElementById('benefitsTitleBar');
+        const setBenefitsOpen = (open) => {
+          benefitsPanel.classList.toggle('hidden', !open);
+          benefitsTitleBar.classList.toggle('hidden', open);
+          benefitsTitleBar.setAttribute('aria-expanded', String(open));
+        };
         document.getElementById('btnToggleBenefits').addEventListener('click', () => {
           const wasHidden = benefitsPanel.classList.contains('hidden');
-          benefitsPanel.classList.toggle('hidden');
+          setBenefitsOpen(wasHidden);
           if (wasHidden) {
             benefitsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         });
+        benefitsTitleBar.addEventListener('click', () => {
+          setBenefitsOpen(true);
+          benefitsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
         document.getElementById('btnCollapseBenefits').addEventListener('click', () => {
-          benefitsPanel.classList.add('hidden');
+          setBenefitsOpen(false);
         });
 
         // CITYLINK 各店優惠圖片：頁面按鈕切換各店；點圖放大後也能在放大檢視裡切換各店
@@ -2382,10 +2416,14 @@
         const toggleKnowledge = () => {
           const wasHidden = knowledgeContent.classList.contains('hidden');
           knowledgeContent.classList.toggle('hidden');
-          btnToggleKnowledge.textContent = wasHidden ? '收合知識 ▲' : '展開知識 ▼';
+          btnToggleKnowledge.textContent = wasHidden ? '點擊收合 ▲' : '點擊展開 ▼';
+          btnToggleKnowledge.setAttribute('aria-expanded', String(wasHidden));
           return wasHidden;
         };
         btnToggleKnowledge.addEventListener('click', toggleKnowledge);
+        document.getElementById('knowledgeHeader').addEventListener('click', (e) => {
+          if (!e.target.closest('button')) toggleKnowledge();
+        });
         document.getElementById('btnGotoKnowledge').addEventListener('click', () => {
           toggleKnowledge();
           document.getElementById('knowledgePanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2397,10 +2435,14 @@
         const toggleRecipe = () => {
           const wasHidden = recipeContent.classList.contains('hidden');
           recipeContent.classList.toggle('hidden');
-          btnToggleRecipe.textContent = wasHidden ? '收合配方 ▲' : '展開配方 ▼';
+          btnToggleRecipe.textContent = wasHidden ? '點擊收合 ▲' : '點擊展開 ▼';
+          btnToggleRecipe.setAttribute('aria-expanded', String(wasHidden));
           return wasHidden;
         };
         btnToggleRecipe.addEventListener('click', toggleRecipe);
+        document.getElementById('recipeHeader').addEventListener('click', (e) => {
+          if (!e.target.closest('button')) toggleRecipe();
+        });
         document.getElementById('btnGotoRecipe').addEventListener('click', () => {
           toggleRecipe();
           document.getElementById('recipePanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
