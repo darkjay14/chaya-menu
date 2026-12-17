@@ -63,6 +63,25 @@
       border-color: #C94E05;
     }
 
+    /* Container Queries 容器查詢：卡片依自身寬度適應，不只看螢幕寬度（2025-08 起廣泛支援，不支援的瀏覽器自動略過） */
+    .dish-card { container-type: inline-size; }
+    @container (max-width: 310px) {
+      .dish-card h3 { font-size: 0.98rem; }
+      .dish-card > div:last-child { padding: 0.9rem; }
+    }
+    @container (min-width: 365px) {
+      .dish-card h3 { font-size: 1.14rem; }
+      .dish-card p.line-clamp-2 { -webkit-line-clamp: 3; }
+    }
+    /* 冰箱圖：上下門並排或堆疊，依冰箱卡片寬度決定 */
+    #fridgeLeftGrid > *, #fridgeRightGrid > * { container-type: inline-size; }
+    @container (max-width: 559px) {
+      #fridgeLeftGrid [class~="sm:grid-cols-2"], #fridgeRightGrid [class~="sm:grid-cols-2"] { grid-template-columns: minmax(0, 1fr); }
+    }
+    @container (min-width: 560px) {
+      #fridgeLeftGrid [class~="sm:grid-cols-2"], #fridgeRightGrid [class~="sm:grid-cols-2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     /* 客製化捲軸 */
     ::-webkit-scrollbar {
       width: 6px;
