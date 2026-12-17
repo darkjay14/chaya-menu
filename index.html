@@ -82,6 +82,16 @@
       #fridgeLeftGrid [class~="sm:grid-cols-2"], #fridgeRightGrid [class~="sm:grid-cols-2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
+    /* 直書錨點：功能區標題旁的日文直書，像掛軸 */
+    .tategaki { writing-mode: vertical-rl; font-family: "Noto Serif TC", serif; font-size: 11px; letter-spacing: 0.35em; color: var(--gold); line-height: 1; align-self: center; }
+    /* 枯山水分隔線：間距不一的細耙紋 */
+    .karesansui { height: 16px; opacity: .55;
+      background:
+        linear-gradient(90deg, transparent, rgba(154,116,32,.5) 18%, rgba(154,116,32,.5) 82%, transparent) 0 2px / 100% 1px no-repeat,
+        linear-gradient(90deg, transparent, rgba(43,41,38,.28) 30%, rgba(43,41,38,.28) 70%, transparent) 0 7px / 100% 1px no-repeat,
+        linear-gradient(90deg, transparent, rgba(154,116,32,.4) 12%, rgba(154,116,32,.4) 88%, transparent) 0 13px / 100% 1px no-repeat;
+    }
+
     /* 客製化捲軸 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -221,9 +231,9 @@
     /* Hero：全幅店面實拍 + 白色遮罩提亮 + 深色漸層 + 大留白 */
     .hero-lux { position: relative; overflow: hidden; background: linear-gradient(160deg, #2B2926 0%, #33291F 55%, #1A1512 100%); }
     .hero-lux > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; animation: heroZoom 26s ease-in-out infinite alternate; }
-    .hero-lux::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,17,13,.52) 0%, rgba(23,17,13,.30) 42%, rgba(23,17,13,.90) 100%); }
-    .hero-lux .hero-veil { position: absolute; inset: 0; z-index: 1; background: rgba(245,241,234,.10); pointer-events: none; }
-    .hero-lux::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,17,13,.80) 0%, rgba(23,17,13,.45) 42%, transparent 68%); pointer-events: none; }
+    .hero-lux::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,17,13,.58) 0%, rgba(23,17,13,.38) 42%, rgba(23,17,13,.94) 100%); }
+    .hero-lux .hero-veil { position: absolute; inset: 0; z-index: 1; background: rgba(245,241,234,.04); pointer-events: none; }
+    .hero-lux::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,17,13,.86) 0%, rgba(23,17,13,.52) 42%, transparent 68%); pointer-events: none; }
     @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
     .hero-lux .hero-inner { position: relative; z-index: 2; }
     .hero-lux .hero-inner p { text-shadow: 0 1px 14px rgba(0,0,0,.65), 0 0 3px rgba(0,0,0,.4); }
@@ -293,6 +303,8 @@
         <span class="font-serif">BOOK &amp; CAFE｜編譯和食・內場實務指南</span>
       </div>
       <div class="flex items-center gap-2.5 text-[11px] tracking-normal whitespace-nowrap" aria-hidden="true">
+        <span id="sekkiLabel" class="font-serif text-[12px] tracking-[0.3em] text-brass/90"></span>
+        <span class="text-brass">·</span>
         <span id="bannerPhraseJp" class="font-serif text-[13px] tracking-[0.28em] text-washi/95 transition-opacity duration-700">一期一會</span>
         <span class="text-brass">·</span>
         <span id="bannerPhraseEn" class="tracking-[0.22em] text-washi/60 transition-opacity duration-700">ICHI-GO ICHI-E</span>
@@ -382,6 +394,7 @@
         </span>
         <span class="block text-xs text-walnutLight mt-0.5">點擊站區卡片可快速篩選負責餐點；冰箱內容由內場統一更新</span>
       </span>
+      <span class="tategaki" aria-hidden="true">空間</span>
       <span class="inline-flex items-center gap-1 text-xs text-walnutLight px-2.5 py-1 rounded-lg bg-washiDark/70">點擊展開 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span>
     </button>
     <section id="kitchenSpacePanel" class="hidden bg-white/90 backdrop-blur-sm rounded-[1.75rem] border border-walnut/10 ring-1 ring-walnut/5 shadow-sm overflow-hidden">
@@ -437,6 +450,7 @@
     </section>
 
 
+    <div class="karesansui" aria-hidden="true"></div>
     <!-- 區塊：員工福利專區（可折疊面板） -->
     <button id="benefitsTitleBar" type="button" aria-expanded="false" aria-controls="employeeBenefitsPanel" class="w-full text-left rounded-[1.75rem] border border-brass/25 ring-1 ring-brass/10 shadow-sm overflow-hidden bg-gradient-to-r from-brassLight/85 via-washi to-matchaLight/50 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2 hover:border-brass/50 transition">
       <span>
@@ -446,6 +460,7 @@
         </span>
         <span class="block text-xs text-walnutLight mt-0.5">WIRED CHAYA 茶屋 × 蔦屋書店・六大完整福利項目一覽</span>
       </span>
+      <span class="tategaki" aria-hidden="true">福利</span>
       <span class="inline-flex items-center gap-1 text-xs text-walnutLight px-2.5 py-1 rounded-lg bg-white/80 border border-walnut/10">點擊展開 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg></span>
     </button>
     <section id="employeeBenefitsPanel" class="hidden bg-white/95 backdrop-blur-sm rounded-[1.75rem] border border-brass/25 ring-1 ring-brass/10 shadow-sm overflow-hidden">
@@ -694,6 +709,7 @@
       </div>
     </section>
 
+    <div class="karesansui" aria-hidden="true"></div>
     <!-- 相關知識專區：蔦屋書店在台灣門市一覽 -->
     <section id="knowledgePanel" style="scroll-margin-top: 84px;" class="bg-white/95 backdrop-blur-sm rounded-[1.75rem] border border-walnut/10 ring-1 ring-walnut/5 shadow-sm overflow-hidden">
       <div id="knowledgeHeader" class="p-4 sm:p-5 border-b border-walnut/10 bg-gradient-to-r from-washiDark/70 to-white flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none">
@@ -704,6 +720,7 @@
           </h2>
           <p class="text-xs text-walnutLight mt-0.5">蔦屋書店（TSUTAYA BOOKSTORE）在台灣門市一覽</p>
         </div>
+        <span class="tategaki" aria-hidden="true">知識</span>
         <button id="btnToggleKnowledge" type="button" aria-expanded="false" aria-controls="knowledgeContent" class="text-xs text-walnutLight hover:text-walnut px-2.5 py-1 rounded-lg bg-white/80 border border-walnut/10">點擊展開 ▼</button>
       </div>
       <div id="knowledgeContent" class="hidden p-4 sm:p-5 space-y-4">
@@ -812,6 +829,7 @@
       </div>
     </section>
 
+    <div class="karesansui" aria-hidden="true"></div>
     <!-- 配方表・食譜（照片版） -->
     <section id="recipePanel" style="scroll-margin-top: 84px;" class="bg-white/95 backdrop-blur-sm rounded-[1.75rem] border border-walnut/10 ring-1 ring-walnut/5 shadow-sm overflow-hidden">
       <div id="recipeHeader" class="p-4 sm:p-5 border-b border-walnut/10 bg-gradient-to-r from-washiDark/70 to-white flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none">
@@ -822,6 +840,7 @@
           </h2>
           <p class="text-xs text-walnutLight mt-0.5">內場備料配方原表：照片版＋可搜尋文字版</p>
         </div>
+        <span class="tategaki" aria-hidden="true">配合</span>
         <button id="btnToggleRecipe" type="button" aria-expanded="false" aria-controls="recipeContent" class="text-xs text-walnutLight hover:text-walnut px-2.5 py-1 rounded-lg bg-white/80 border border-walnut/10">點擊展開 ▼</button>
       </div>
       <div id="recipeContent" class="hidden p-4 sm:p-5 space-y-4">
@@ -847,7 +866,8 @@
     </section>
   </main>
 
-  <!-- 頁尾 -->
+  <div class="karesansui" aria-hidden="true"></div>
+    <!-- 頁尾 -->
   <footer class="footer-lux mt-10 sm:mt-14 py-10 px-4 text-center text-xs text-washi/70">
     <p class="font-serif text-sm tracking-[0.2em] text-washi">WIRED CHAYA 茶屋 × TSUTAYA BOOKSTORE 蔦屋書店</p>
     <p class="mt-1.5 tracking-widest text-washi/50">內場新人訓練手冊</p>
@@ -2146,7 +2166,9 @@
 
           return `
             <article data-id="${item.id}" class="book-card dish-card group cursor-pointer bg-white rounded-[1.4rem] border border-walnut/10 overflow-hidden flex flex-col">
-              <div class="h-1 ${CAT_BAR[item.category] || 'bg-brass'}"></div>
+              ${item.tags.includes('limited')
+                ? `<div class="h-[3px]" style="background:linear-gradient(90deg,#9A7420 0 38%,#E3C878 38% 41%,#9A7420 41% 72%,#C8A25E 72% 75%,#9A7420 75% 100%)"></div>`
+                : `<div class="h-1 ${CAT_BAR[item.category] || 'bg-brass'}"></div>`}
               <!-- 視覺封面 -->
               <div class="relative aspect-[4/3] w-full bg-washiDark overflow-hidden">
                 ${
@@ -2157,7 +2179,7 @@
                 <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-walnut/80 text-washi backdrop-blur-sm">
                   ${item.station}
                 </span>
-                ${item.tags.includes('limited') ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-[11px] font-semibold text-white shadow-sm" style="background:#B84E0B">期間限定</span>` : ''}
+
               </div>
 
               <!-- 卡片內容 -->
@@ -2171,6 +2193,7 @@
                 <!-- 標籤列：晶片一列、價格與查看作法固定一列，避免換行位置不一致 -->
                 <div class="pt-2.5 border-t border-walnut/10 flex flex-col gap-2">
                   <div class="flex flex-wrap items-center gap-1.5 min-h-[22px]">
+                    ${item.tags.includes('limited') ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border inline-flex items-center gap-1" style="color:#9A7420;border-color:rgba(154,116,32,.45);background:rgba(154,116,32,.08)">期間限定</span>` : ''}
                     ${hasAlert ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-terracottaLight text-terracotta border border-terracotta/25 inline-flex items-center gap-1">${ico('alert')}紅線注意</span>` : ''}
                     ${item.refill ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-brassLight text-walnut border border-brass/30 inline-flex items-center gap-1">${ico('sauce')}續醬/加購</span>` : ''}
                     ${item.layers.length > 0 ? `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-celadonLight text-celadon border border-celadon/25 inline-flex items-center gap-1">${ico('layers')}依序組裝</span>` : ''}
@@ -2398,21 +2421,58 @@
         });
         showCitylink(0);
 
-        // 雪花飄落特效：柔和的珍珠色雪花，緩慢飄落；尊重減少動態偏好
+        // 二十四節気：依日期顯示當下節気（日期為慣用近似值）
+        (() => {
+          const el = document.getElementById('sekkiLabel');
+          if (!el) return;
+          const terms = [
+            [1,5,'小寒'],[1,20,'大寒'],[2,4,'立春'],[2,19,'雨水'],[3,6,'啓蟄'],[3,21,'春分'],
+            [4,5,'清明'],[4,20,'穀雨'],[5,6,'立夏'],[5,21,'小満'],[6,6,'芒種'],[6,21,'夏至'],
+            [7,7,'小暑'],[7,23,'大暑'],[8,8,'立秋'],[8,23,'処暑'],[9,8,'白露'],[9,23,'秋分'],
+            [10,9,'寒露'],[10,24,'霜降'],[11,8,'立冬'],[11,22,'小雪'],[12,7,'大雪'],[12,22,'冬至']
+          ];
+          const now = new Date();
+          const md = (now.getMonth() + 1) * 100 + now.getDate();
+          let current = '冬至';
+          for (const [m, d, name] of terms) { if (md >= m * 100 + d) current = name; }
+          el.textContent = current;
+        })();
+
+        // 季節微裝飾特效：冬雪／春櫻／夏青楓／秋紅葉，緩慢飄落；尊重減少動態偏好
         const snowCanvas = document.getElementById('snowCanvas');
         if (snowCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           const sctx = snowCanvas.getContext('2d');
-          // 預先畫好一片柔邊雪花當作圖章，避免每幀算漸層
+          // 季節微裝飾：冬雪、春櫻、夏青楓、秋紅葉，依月份自動輪換
+          const seasonMonth = new Date().getMonth() + 1;
+          const season = seasonMonth >= 3 && seasonMonth <= 5 ? 'spring'
+            : seasonMonth >= 6 && seasonMonth <= 8 ? 'summer'
+            : seasonMonth >= 9 && seasonMonth <= 11 ? 'autumn' : 'winter';
           const sprite = document.createElement('canvas');
           sprite.width = sprite.height = 32;
           const sg = sprite.getContext('2d');
-          const grad = sg.createRadialGradient(16, 16, 0, 16, 16, 16);
-          grad.addColorStop(0, 'rgba(255,255,255,0.95)');
-          grad.addColorStop(0.45, 'rgba(245,248,252,0.75)');
-          grad.addColorStop(0.75, 'rgba(200,212,228,0.35)');
-          grad.addColorStop(1, 'rgba(200,212,228,0)');
-          sg.fillStyle = grad;
-          sg.fillRect(0, 0, 32, 32);
+          if (season === 'winter') {
+            const grad = sg.createRadialGradient(16, 16, 0, 16, 16, 16);
+            grad.addColorStop(0, 'rgba(255,255,255,0.95)');
+            grad.addColorStop(0.45, 'rgba(245,248,252,0.75)');
+            grad.addColorStop(0.75, 'rgba(200,212,228,0.35)');
+            grad.addColorStop(1, 'rgba(200,212,228,0)');
+            sg.fillStyle = grad;
+            sg.fillRect(0, 0, 32, 32);
+          } else {
+            // 花瓣／葉片：柔邊橢圓，顏色依季節
+            const petal = { spring: 'rgba(244,194,205,0.85)', summer: 'rgba(122,160,110,0.75)', autumn: 'rgba(196,110,60,0.85)' }[season];
+            const petalCore = { spring: 'rgba(232,150,170,0.9)', summer: 'rgba(74,93,67,0.85)', autumn: 'rgba(160,70,35,0.9)' }[season];
+            sg.translate(16, 16);
+            sg.rotate(-0.6);
+            const grad = sg.createRadialGradient(0, 0, 0, 0, 0, 13);
+            grad.addColorStop(0, petalCore);
+            grad.addColorStop(0.7, petal);
+            grad.addColorStop(1, 'rgba(255,255,255,0)');
+            sg.fillStyle = grad;
+            sg.beginPath();
+            sg.ellipse(0, 0, 12, 7, 0, 0, Math.PI * 2);
+            sg.fill();
+          }
           let SW, SH, flakes = [];
           const SNOW_SCALE = 0.75; // 畫布降解析度繪製，雪花更柔和也更省效能
           const snowResize = () => {
@@ -2430,7 +2490,9 @@
                 r,
                 s: (0.35 + r * 0.28 + Math.random() * 0.3) * 2,
                 phase: Math.random() * Math.PI * 2,
-                sway: 0.4 + Math.random() * 0.9,
+                sway: (0.4 + Math.random() * 0.9) * (season === 'winter' ? 1 : 1.8),
+                rot: Math.random() * Math.PI * 2,
+                rotS: (Math.random() - 0.5) * 0.02,
                 o: 0.35 + Math.random() * 0.5
               };
             });
@@ -2452,7 +2514,16 @@
               if (f.x > SW + 8) f.x = -8; else if (f.x < -8) f.x = SW + 8;
               const d = f.r * 4;
               sctx.globalAlpha = f.o;
-              sctx.drawImage(sprite, f.x - d / 2, f.y - d / 2, d, d);
+              if (season === 'winter') {
+                sctx.drawImage(sprite, f.x - d / 2, f.y - d / 2, d, d);
+              } else {
+                f.rot += f.rotS;
+                sctx.save();
+                sctx.translate(f.x, f.y);
+                sctx.rotate(f.rot);
+                sctx.drawImage(sprite, -d / 2, -d / 2, d, d);
+                sctx.restore();
+              }
             }
             sctx.globalAlpha = 1;
           };
