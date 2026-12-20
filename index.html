@@ -92,6 +92,11 @@
         linear-gradient(90deg, transparent, rgba(154,116,32,.4) 12%, rgba(154,116,32,.4) 88%, transparent) 0 13px / 100% 1px no-repeat;
     }
 
+    /* 餐點詳情原生 <dialog>：closedby="any" 點外面／Esc 關閉 */
+    #dishModal { border: none; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; }
+    #dishModal[open] { display: flex; }
+    #dishModal::backdrop { background: rgba(43,41,38,.60); backdrop-filter: blur(4px); }
+
     /* 客製化捲軸 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -873,14 +878,14 @@
     <p class="mt-1.5 tracking-widest text-washi/50">內場新人訓練手冊</p>
     <p class="mt-1.5 tracking-widest text-washi/50">內場小羊整理製作 · <a href="mailto:darkjay@me.com" class="text-washi/70 underline underline-offset-2 hover:text-washi">聯繫我</a><span class="seal-stamp" aria-hidden="true"><span>小</span><span>內</span><span>羊</span><span>場</span></span></p>
     <div class="w-10 h-px bg-[#C8A25E]/60 mx-auto my-5"></div>
-    <p class="text-[11px] tracking-widest text-washi/50">最後更新 · 2026 年 12 月 17 日</p>
+    <p class="text-[11px] tracking-widest text-washi/50">最後更新 · 2026 年 12 月 20 日</p>
     <p class="mt-2 text-[11px] leading-relaxed text-washi/45 max-w-2xl mx-auto">餐點售價依官方菜單，另加 10% 服務費。</p>
   </footer>
 
   <!-- =========================================================
        書籍跨頁式餐點詳情彈窗（Dish Detail Book-Spread Modal）
        ========================================================= -->
-  <div id="dishModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-walnut/60 backdrop-blur-sm">
+  <dialog id="dishModal" closedby="any" class="fixed inset-0 items-center justify-center p-3 sm:p-5" aria-label="餐點詳情">
     <div class="relative w-full max-w-4xl max-h-[92vh] bg-washi rounded-[1.6rem] shadow-2xl border border-brass/30 ring-1 ring-walnut/10 overflow-hidden flex flex-col">
       <!-- 彈窗頂部列 -->
       <div class="flex items-center justify-between px-4 sm:px-6 py-3 bg-walnut text-washi border-b border-brass/30 shrink-0">
@@ -952,7 +957,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- =========================================================
        主邏輯腳本
@@ -2295,17 +2300,13 @@
         document.getElementById('modalSopText').textContent = getEffectiveSop(dishId);
 
         const modal = document.getElementById('dishModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        if (!modal.open) modal.showModal();
         document.body.style.overflow = 'hidden';
       }
 
       function closeDishModal() {
         const modal = document.getElementById('dishModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.style.overflow = '';
-        currentModalDishId = null;
+        if (modal.open) modal.close();
       }
 
       function navigateModalDish(step) {
@@ -2740,15 +2741,20 @@
         document.getElementById('btnCloseModal').addEventListener('click', closeDishModal);
         document.getElementById('btnPrevDish').addEventListener('click', () => navigateModalDish(-1));
         document.getElementById('btnNextDish').addEventListener('click', () => navigateModalDish(1));
-        document.getElementById('dishModal').addEventListener('click', (e) => {
+        const dishModalEl = document.getElementById('dishModal');
+        // closedby="any" 支援的瀏覽器點 backdrop 直接關；不支援的用這個 fallback
+        dishModalEl.addEventListener('click', (e) => {
           if (e.target.id === 'dishModal') closeDishModal();
+        });
+        dishModalEl.addEventListener('close', () => {
+          document.body.style.overflow = '';
+          currentModalDishId = null;
         });
 
         // 鍵盤快速鍵（ESC 關閉彈窗、左右鍵切換餐點）
         document.addEventListener('keydown', (e) => {
           if (currentModalDishId) {
-            if (e.key === 'Escape') closeDishModal();
-            else if (e.key === 'ArrowLeft') navigateModalDish(-1);
+            if (e.key === 'ArrowLeft') navigateModalDish(-1);
             else if (e.key === 'ArrowRight') navigateModalDish(1);
           }
         });
