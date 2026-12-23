@@ -97,6 +97,23 @@
     #dishModal[open] { display: flex; }
     #dishModal::backdrop { background: rgba(43,41,38,.60); backdrop-filter: blur(4px); }
 
+    /* 密碼遮罩：輸入密碼才進入 */
+    #pwGate { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+      background: radial-gradient(120% 90% at 50% 0%, #3A332B 0%, #2B2926 55%, #1A1512 100%); transition: opacity .45s ease; }
+    #pwGate.pw-open { opacity: 0; pointer-events: none; }
+    #pwGate .pw-card { width: 100%; max-width: 340px; text-align: center; color: #F5F1EA; }
+    #pwGate .pw-rule { width: 2.5rem; height: 1px; margin: 1.1rem auto; background: linear-gradient(90deg, transparent, #C8A25E, transparent); }
+    #pwInput { width: 100%; padding: .8rem 1rem; border-radius: .9rem; border: 1px solid rgba(200,162,94,.45);
+      background: rgba(245,241,234,.06); color: #F5F1EA; text-align: center; font-size: 1.05rem; letter-spacing: .45em; outline: none; }
+    #pwInput:focus { border-color: #C8A25E; background: rgba(245,241,234,.1); }
+    #pwInput::placeholder { color: rgba(245,241,234,.35); letter-spacing: .2em; font-size: .85rem; }
+    #pwBtn { width: 100%; margin-top: .8rem; padding: .8rem 1rem; border-radius: .9rem; border: none; cursor: pointer;
+      background: #B33A2B; color: #F5F1EA; font-size: .95rem; letter-spacing: .35em; text-indent: .35em; transition: background .2s; }
+    #pwBtn:hover { background: #9C3124; }
+    #pwError { min-height: 1.25rem; margin-top: .7rem; font-size: .8rem; color: #E8A598; }
+    @keyframes pwShake { 10%,90%{transform:translateX(-1px)} 20%,80%{transform:translateX(2px)} 30%,50%,70%{transform:translateX(-4px)} 40%,60%{transform:translateX(4px)} }
+    #pwGate .pw-shake { animation: pwShake .45s ease; }
+
     /* 客製化捲軸 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -276,6 +293,32 @@
   </style>
 </head>
 <body class="font-sans min-h-screen flex flex-col selection:bg-brassLight selection:text-walnut">
+
+  <!-- 密碼遮罩 -->
+  <div id="pwGate" role="dialog" aria-modal="true" aria-label="輸入密碼進入網站">
+    <div class="pw-card" id="pwCard">
+      <p class="text-[11px] tracking-[0.35em] text-washi/60">WIRED CHAYA × TSUTAYA BOOKSTORE</p>
+      <h1 class="font-serif text-3xl font-black tracking-[0.18em] mt-3">茶屋</h1>
+      <p class="text-xs tracking-[0.3em] text-washi/70 mt-2">內場新人訓練手冊</p>
+      <div class="pw-rule"></div>
+      <form id="pwForm" autocomplete="off">
+        <input id="pwInput" type="password" inputmode="numeric" placeholder="請輸入密碼" aria-label="密碼" />
+        <button id="pwBtn" type="submit">進入</button>
+      </form>
+      <p id="pwError" aria-live="polite"></p>
+    </div>
+  </div>
+  <script>
+    // 同一分頁已解鎖過就直接放行，避免閃爍
+    try {
+      if (sessionStorage.getItem('chaya-unlocked') === '1') {
+        document.getElementById('pwGate').style.display = 'none';
+      } else {
+        document.body.style.overflow = 'hidden';
+      }
+    } catch (e) { document.body.style.overflow = 'hidden'; }
+  </script>
+
 
   <!-- 圖示精靈（取代 emoji，各裝置顯示一致） -->
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -878,7 +921,7 @@
     <p class="mt-1.5 tracking-widest text-washi/50">內場新人訓練手冊</p>
     <p class="mt-1.5 tracking-widest text-washi/50">內場小羊整理製作 · <a href="mailto:darkjay@me.com" class="text-washi/70 underline underline-offset-2 hover:text-washi">聯繫我</a><span class="seal-stamp" aria-hidden="true"><span>小</span><span>內</span><span>羊</span><span>場</span></span></p>
     <div class="w-10 h-px bg-[#C8A25E]/60 mx-auto my-5"></div>
-    <p class="text-[11px] tracking-widest text-washi/50">最後更新 · 2026 年 12 月 20 日</p>
+    <p class="text-[11px] tracking-widest text-washi/50">最後更新 · 2026 年 12 月 23 日</p>
     <p class="mt-2 text-[11px] leading-relaxed text-washi/45 max-w-2xl mx-auto">餐點售價依官方菜單，另加 10% 服務費。</p>
   </footer>
 
@@ -2783,5 +2826,38 @@
 
     <!-- 雪花飄落特效（應景，不擋點擊） -->
     <canvas id="snowCanvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40"></canvas>
+    <!-- 密碼遮罩邏輯 -->
+    <script>
+      (() => {
+        const gate = document.getElementById('pwGate');
+        const card = document.getElementById('pwCard');
+        const form = document.getElementById('pwForm');
+        const input = document.getElementById('pwInput');
+        const error = document.getElementById('pwError');
+        if (!gate || gate.style.display === 'none') return;
+        const HASH = '36a71a5bca2513f92fc85544531b1605c3515ee5f6039882db0b17b05082652f';
+        const sha256 = async (text) => {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        };
+        setTimeout(() => input.focus(), 60);
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const ok = (await sha256(input.value.trim())) === HASH;
+          if (ok) {
+            try { sessionStorage.setItem('chaya-unlocked', '1'); } catch (err) {}
+            gate.classList.add('pw-open');
+            document.body.style.overflow = '';
+            setTimeout(() => { gate.style.display = 'none'; }, 480);
+          } else {
+            error.textContent = '密碼不正確，請再試一次';
+            card.classList.remove('pw-shake');
+            void card.offsetWidth;
+            card.classList.add('pw-shake');
+            input.select();
+          }
+        });
+      })();
+    </script>
 </body>
 </html>
