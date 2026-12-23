@@ -114,6 +114,25 @@
     @keyframes pwShake { 10%,90%{transform:translateX(-1px)} 20%,80%{transform:translateX(2px)} 30%,50%,70%{transform:translateX(-4px)} 40%,60%{transform:translateX(4px)} }
     #pwGate .pw-shake { animation: pwShake .45s ease; }
 
+    /* 微互動（借鑑 React Bits / Aceternity / Motion Primitives，原生輕量實作） */
+    /* 1. 一期一會逐字浮現 */
+    .ed-band h2 .fx-char { display: inline-block; opacity: 0; transform: translateY(.35em); transition: opacity .7s ease, transform .7s ease; }
+    .ed-band.fx-in h2 .fx-char { opacity: 1; transform: none; }
+    /* 2. 餐點卡微光跟隨（僅支援 hover 的裝置，手機不觸發不耗效能） */
+    @media (hover: hover) {
+      .dish-card { position: relative; }
+      .dish-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+        background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(200,162,94,.14), transparent 65%); }
+      .dish-card:hover::after { opacity: 1; }
+    }
+    /* 3. 按鈕按壓回饋 */
+    button { transition: transform .15s ease, background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    button:active { transform: scale(.97); }
+    @media (prefers-reduced-motion: reduce) {
+      .ed-band h2 .fx-char { opacity: 1; transform: none; transition: none; }
+      button:active { transform: none; }
+    }
+
     /* 客製化捲軸 */
     ::-webkit-scrollbar {
       width: 6px;
@@ -921,7 +940,7 @@
     <p class="mt-1.5 tracking-widest text-washi/50">內場新人訓練手冊</p>
     <p class="mt-1.5 tracking-widest text-washi/50">內場小羊整理製作 · <a href="mailto:darkjay@me.com" class="text-washi/70 underline underline-offset-2 hover:text-washi">聯繫我</a><span class="seal-stamp" aria-hidden="true"><span>小</span><span>內</span><span>羊</span><span>場</span></span></p>
     <div class="w-10 h-px bg-[#C8A25E]/60 mx-auto my-5"></div>
-    <p class="text-[11px] tracking-widest text-washi/50">最後更新 · 2026 年 12 月 23 日</p>
+    <p class="text-[11px] tracking-widest text-washi/50">最後更新 · 2026 年 12 月 24 日</p>
     <p class="mt-2 text-[11px] leading-relaxed text-washi/45 max-w-2xl mx-auto">餐點售價依官方菜單，另加 10% 服務費。</p>
   </footer>
 
@@ -2857,6 +2876,37 @@
             input.select();
           }
         });
+      })();
+    </script>
+    <!-- 微互動邏輯 -->
+    <script>
+      (() => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // 一期一會逐字浮現
+        const band = document.querySelector('.ed-band');
+        const title = band && band.querySelector('h2');
+        if (band && title && !reduceMotion) {
+          title.innerHTML = Array.from(title.textContent).map((ch, i) =>
+            '<span class="fx-char" style="transition-delay:' + (i * 160) + 'ms">' + ch + '</span>').join('');
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => { if (e.isIntersecting) { band.classList.add('fx-in'); io.disconnect(); } });
+          }, { threshold: 0.35 });
+          io.observe(band);
+        }
+        // 餐點卡微光跟隨
+        if (window.matchMedia('(hover: hover)').matches) {
+          let raf = null;
+          document.addEventListener('pointermove', (e) => {
+            const card = e.target.closest && e.target.closest('.dish-card');
+            if (!card || raf) return;
+            raf = requestAnimationFrame(() => {
+              const r = card.getBoundingClientRect();
+              card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+              card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+              raf = null;
+            });
+          }, { passive: true });
+        }
       })();
     </script>
 </body>
